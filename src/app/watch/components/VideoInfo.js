@@ -3,8 +3,7 @@ import { Link } from "react-router";
 import DownloadButton from "@/app/components/atoms/DownloadButton/DownloadButton";
 import CommentSection from "../components/CommentSection";
 import { formatSecondToRunTime, makeTitle } from "@/data/utils/utils";
-import UserCommentSection from "./UserCommentSection";
-import LikeButton from "./LikeButton";
+import LoveButton from "./LoveButton";
 
 const VideoInfo = ({
 	episode,
@@ -62,7 +61,7 @@ const VideoInfo = ({
 							downloadData={episode?.archive}
 							disabled={isUnavailable || isOnNewSite}
 						/>
-						<LikeButton videoId={episode?.uuid} />
+						<LoveButton videoId={episode?.uuid} />
 					</div>
 				)}
 			</div>
@@ -78,8 +77,6 @@ const VideoInfo = ({
 					Description: {episode?.attributes?.description}
 				</p>
 			</div>
-			<UserCommentSection videoId={episode?.uuid} />
-			{/* <div className='border border-b border-color-secondary rounded-xl mx-20'></div> */}
 			<CommentSection
 				videoId={episode?.uuid}
 				commentsCount={episode?.attributes.comments}

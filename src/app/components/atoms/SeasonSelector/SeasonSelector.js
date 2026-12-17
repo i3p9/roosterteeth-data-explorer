@@ -33,7 +33,9 @@ export default function SeasonSelector(props) {
 							<span className='flex items-center'>
 								{selected && (
 									<span className='block truncate'>
-										Season {selected?.attributes.number}
+										{selected?.attributes.number === 99
+											? "Bonus"
+											: `Season ${selected?.attributes.number}`}
 									</span>
 								)}
 							</span>
