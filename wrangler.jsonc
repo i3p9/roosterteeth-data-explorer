@@ -4,6 +4,10 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-11-15",
   "preview_urls": false,
+  "build": {
+    "command": "pnpm run build",
+    "watch_dir": []
+  },
   "routes": [
     {
       "pattern": "rtarchive.xyz",
