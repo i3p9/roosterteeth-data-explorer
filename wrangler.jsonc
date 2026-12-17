@@ -1,6 +1,22 @@
 {
+  "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "roosterteeth-data-explorer",
+  "main": "src/worker.js",
   "compatibility_date": "2026-11-15",
+  "compatibility_flags": ["nodejs_compat"],
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "rtarchive.xyz",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist/client",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/show/*", "/watch/*"]
+  },
   "d1_databases": [
     {
       "binding": "DB",

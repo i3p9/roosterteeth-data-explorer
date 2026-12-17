@@ -1,4 +1,4 @@
-export async function verifyJWT(req) {
+export async function verifyJWT(req, env = process.env) {
 	const authHeader = req.headers.get("Authorization");
 	if (!authHeader || !authHeader.startsWith("Bearer ")) {
 		return {
@@ -12,10 +12,13 @@ export async function verifyJWT(req) {
 
 	try {
 		const decoded = JSON.parse(atob(token.split(".")[1]));
+		const supabaseUrl =
+			env?.NEXT_PUBLIC_SUPABASE_URL || env?.VITE_SUPABASE_URL || "";
 
 		// Verify issuer (iss)
 		if (
-			!decoded.iss.startsWith(process.env.NEXT_PUBLIC_SUPABASE_URL)
+			!supabaseUrl ||
+			!decoded.iss?.startsWith(supabaseUrl)
 		) {
 			return {
 				success: false,
