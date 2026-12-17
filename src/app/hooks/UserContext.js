@@ -38,7 +38,13 @@ export function UserContextProvider({ children }) {
 				}
 			}
 
-			// If not in localStorage, fetch from Supabase
+			// Check local session first so logged-out visitors don't trigger AuthSessionMissingError
+			const { data: sessionData } = await supabase.auth.getSession();
+			if (!sessionData?.session) {
+				setCurrentUser(anonymousUser);
+				return;
+			}
+
 			const { data, error } = await supabase.auth.getUser();
 			if (error) throw error;
 

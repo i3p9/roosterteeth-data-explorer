@@ -6,7 +6,7 @@ import SeasonEpisodeContainer from "../../components/atoms/SeasonEpisodeContaine
 import UserInformationCard from "../../components/atoms/UserInformationCard/UserInformationCard";
 import { useCurrentUser } from "../../hooks/UserContext";
 import Spinner from "../../components/atoms/Spinner/Spinner";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router";
 import {
 	getLikedVideosId,
 	getLikedVideoDetails,
@@ -80,15 +80,14 @@ const MyAccount = () => {
 		setWatchHistoryLoading(false);
 	};
 
-	const router = useRouter();
+	const navigate = useNavigate();
 
 	const [isLoggingOut, setIsLoggingOut] = useState(false);
 	const handleLogout = async () => {
 		setIsLoggingOut(true);
 		try {
 			await logout();
-			router.refresh();
-			router.push("/");
+			navigate("/");
 		} catch (error) {
 			console.error("Error logging out:", error.message);
 		} finally {

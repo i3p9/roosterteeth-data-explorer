@@ -3,7 +3,7 @@ import {
 	makeTitle,
 	formatSecondsToDuration,
 } from "@/data/utils/utils";
-import Link from "next/link";
+import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { channels } from "@/data/utils/data";
 
@@ -94,10 +94,7 @@ const ContWatchingEpisodeContainer = ({ episode }) => {
 			<div className=''>
 				<div className='grid grid-cols-6 md:grid-cols-4 items-start max-w-6xl m-4 gap-2 lg:gap-4'>
 					<Link
-						href={{
-							pathname: `/watch/${episodeSlug}`,
-							query: { data: JSON.stringify(episode) },
-						}}
+						to={`/watch/${episodeSlug}`}
 						className='col-span-2 md:col-span-1'
 					>
 						<div className='flex items-start gap-4 '>
@@ -119,12 +116,7 @@ const ContWatchingEpisodeContainer = ({ episode }) => {
 					</Link>
 
 					<div className='grid gap-1 lg:gap-2 col-span-4 md:col-span-3'>
-						<Link
-							href={{
-								pathname: `/watch/${episodeSlug}`,
-								query: { data: JSON.stringify(episode) },
-							}}
-						>
+						<Link to={`/watch/${episodeSlug}`}>
 							<h3
 								className='font-medium md:font-bold text-base md:text-xl line-clamp-2 text-color-primary sm:text-xl leading-none'
 								style={{ display: "flex", alignItems: "center" }}

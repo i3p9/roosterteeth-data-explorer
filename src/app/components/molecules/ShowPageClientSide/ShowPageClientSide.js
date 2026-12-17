@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { cacheSeason, getCachedSeason, loadSeason } from "@/app/utils/seasonCache";
+import { fetchSeasonFull } from "@/lib/archiveCdn";
 import SeasonContainer from "@/app/components/molecules/SeasonContainer/SeasonContainer";
 import SeasonSelector from "@/app/components/atoms/SeasonSelector/SeasonSelector";
 import SortSelector from "@/app/components/atoms/SortSelector/SortSelector";
@@ -106,6 +107,9 @@ export default function ShowPageClientSide({
 								data={seasonData}
 								loading={loading}
 								disabled={isOnNewSite || loading || networkError}
+								loadFullData={
+									seasonUuid ? () => fetchSeasonFull(seasonUuid) : undefined
+								}
 							/>
 							<input
 								type='search'

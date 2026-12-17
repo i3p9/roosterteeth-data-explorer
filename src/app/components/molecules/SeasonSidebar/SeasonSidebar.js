@@ -1,4 +1,5 @@
 import { formatSecondsToDuration } from "@/data/utils/utils";
+import { prefetchEpisodeBySlug } from "@/lib/archiveCdn";
 import React from "react";
 import { useState } from "react";
 import { AiOutlineLoading3Quarters } from "react-icons/ai";
@@ -12,14 +13,8 @@ const SeasonSideBar = ({
 	loading,
 }) => {
 	const [isEpisodeListOpen, setIsEpisodeListOpen] = useState(true);
-	const updatePath = (episodeSlug, episode) => {
-		let newPath = `/watch/${episodeSlug}`;
-		if (episode) {
-			newPath += `?data=${encodeURIComponent(
-				JSON.stringify(episode)
-			)}`;
-		}
-		window.history.replaceState(null, "", newPath);
+	const updatePath = (episodeSlug) => {
+		window.history.replaceState(null, "", `/watch/${episodeSlug}`);
 	};
 
 	const nowPlayingIndex = nextEpisodes?.findIndex(
@@ -109,8 +104,11 @@ const SeasonSideBar = ({
 							return (
 								<React.Fragment key={index}>
 									<button
+										onMouseEnter={() =>
+											prefetchEpisodeBySlug(episode?.attributes?.slug)
+										}
 										onClick={() => {
-											updatePath(episode?.attributes.slug, episode);
+											updatePath(episode?.attributes.slug);
 											setNowPlayingEpisodeSlug(
 												episode?.attributes.slug
 											);

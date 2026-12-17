@@ -1,7 +1,6 @@
 import Popup from 'reactjs-popup';
 import 'reactjs-popup/dist/index.css';
 import { FaRegQuestionCircle } from "react-icons/fa";
-import Link from 'next/link';
 
 
 const AboutPopUpContainer = () => {
@@ -13,7 +12,7 @@ const AboutPopUpContainer = () => {
                     <p>This site was created after the announcment of the shut down of RoosterTeeth.</p>
                     <p>I host mostly the metadata of the roosterteeth site in attemps to salvage a backup of the roosterteeth content, because wb sucks.</p>
                     <br />
-                    <p>If you want to contribute to the archival attemps, join us here on discord: <Link href="https://discord.gg/RnhHc47Wkb" target='_blank' className='text-blue-800'>https://discord.gg/RnhHc47Wkb</Link></p>
+                    <p>If you want to contribute to the archival attemps, join us here on discord: <a href="https://discord.gg/RnhHc47Wkb" target='_blank' rel='noreferrer' className='text-blue-800'>https://discord.gg/RnhHc47Wkb</a></p>
                 </div>
             </>
         )

@@ -1,9 +1,8 @@
-"use client";
-
 import { useState } from "react";
 import NavBar from "../components/molecules/NavBar/NavBar";
 import "./login.css";
-import { loginWithEmail, loginWithGoogle } from "./actions";
+import { createClient } from "../utils/supabase/client";
+import { generateUsername } from "../utils/generateUsername";
 import SignInWithGoogle from "../components/buttons/SignInWithGoogle/SignInWithGoogle";
 import { MdDone } from "react-icons/md";
 import { TbCircleDashed } from "react-icons/tb";
@@ -65,12 +64,22 @@ const LoginPage = () => {
 		setFormStatus({ state: "loading" });
 		e.preventDefault();
 		try {
-			const result = await loginWithEmail(userData?.email);
+			const supabase = createClient();
+			const callbackUrl = `${window.location.origin}/auth/callback`;
+			const { error } = await supabase.auth.signInWithOtp({
+				email: userData?.email,
+				options: {
+					shouldCreateUser: true,
+					emailRedirectTo: callbackUrl,
+					data: {
+						display_name: generateUsername(),
+					},
+				},
+			});
 
-			if (result.success) {
+			if (!error) {
 				setFormStatus({ state: "success" });
 				toast.success("Magic Link to sent to email!");
-				// await clinet.auth.getSession();
 			} else {
 				setFormStatus({ state: "error" });
 				toast.error("Something went wrong!");
@@ -90,7 +99,17 @@ const LoginPage = () => {
 
 	const googleLogin = async (e) => {
 		e.preventDefault();
-		await loginWithGoogle();
+		const supabase = createClient();
+		const callbackUrl = `${window.location.origin}/auth/callback`;
+		const { error } = await supabase.auth.signInWithOAuth({
+			provider: "google",
+			options: {
+				redirectTo: callbackUrl,
+			},
+		});
+		if (error) {
+			toast.error("Google sign-in failed!");
+		}
 	};
 
 	return (

@@ -1,6 +1,4 @@
-"use client";
 import { memo, useState } from "react";
-import Image from "next/image";
 import { makeTitle } from "@/data/utils/utils";
 import styles from "./ShowInfo.module.css";
 
@@ -13,28 +11,22 @@ const ShowInfo = ({ show }) => {
 
 	return (
 		<section className={styles.hero} aria-label={`${title} overview`}>
-			<Image
+			<img
 				src={`https://cdn.rtarchive.xyz/shows/${uuid}/cover_1000.webp`}
 				alt=''
-				fill
-				priority
-				unoptimized
-				sizes='100vw'
-				className={styles.artwork}
+				fetchPriority='high'
+				className={`absolute inset-0 w-full h-full ${styles.artwork}`}
 			/>
 			<div className={styles.fade} />
 			<div className={`container mx-auto px-2 md:px-3 ${styles.content}`}>
 				<div className={styles.details}>
 					<h1 className={styles.logo}>
 						{logoFailed ? title : (
-							<Image
+							<img
 								src={`https://cdn.rtarchive.xyz/shows/${uuid}/logo.png_400.webp`}
 								alt={title}
-								fill
-								priority
-								unoptimized
-								sizes='(min-width: 768px) 320px, 240px'
-								className={styles.logoImage}
+								fetchPriority='high'
+								className={`absolute inset-0 w-full h-full ${styles.logoImage}`}
 								onError={() => setLogoFailed(true)}
 							/>
 						)}

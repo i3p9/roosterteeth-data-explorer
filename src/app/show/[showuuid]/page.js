@@ -1,60 +1,123 @@
-import { getShowInfoFromSlug, makeTitle } from "@/data/utils/utils";
+import { useEffect, useState } from "react";
+import { useParams } from "react-router";
 import masterList from "@/data/master.json";
-import { notFound } from "next/navigation";
-import { getShowSeasons, getInitialSeasonEpisodes } from "@/lib/showData";
+import { makeTitle } from "@/data/utils/utils";
+import {
+	fetchShowBundle,
+	getCachedShowBundle,
+	fetchSeasonSlim,
+	getCachedSeasonSlim,
+} from "@/lib/archiveCdn";
 import NavBar from "@/app/components/molecules/NavBar/NavBar";
 import ShowInfo from "@/app/components/molecules/ShowInfo/ShowInfo";
 import ShowPageClientSide from "../../components/molecules/ShowPageClientSide/ShowPageClientSide";
+import NotFound from "@/app/not-found";
 
-export const dynamic = "force-static";
-export const dynamicParams = false;
+const showBySlug = new Map(
+	masterList.data.map((show) => [show.attributes.slug, show]),
+);
 
-export function generateStaticParams() {
-	return masterList.data.map((show) => ({
-		showuuid: show.attributes.slug,
-	}));
-}
+export default function ShowPage() {
+	const { showuuid } = useParams();
+	const showInfo = showBySlug.get(showuuid);
 
-export async function generateMetadata({ params }) {
-	const { showuuid } = await params;
-	const showInfo = await getShowInfoFromSlug(showuuid);
-	if (!showInfo) notFound();
+	const cachedBundle = getCachedShowBundle(showuuid);
+	const initialCachedSeasonUuid = cachedBundle?.seasons?.[0]?.uuid;
 
-	return {
-		title: `${makeTitle(showuuid)} // rt-archive`,
-		description: showInfo?.attributes.summary,
-		openGraph: {
-			title: `${makeTitle(showuuid)} // rt-archive`,
-			description: showInfo?.attributes.summary,
-			images: `https://cdn.rtarchive.xyz/shows/${showInfo?.uuid}/title_card.jpg`,
-			url: `https://rtarchive.xyz/show/${showuuid}`,
-			type: "video.episode",
-			site_name: "rtarchive",
-		},
-	};
-}
+	const [showData, setShowData] = useState(() =>
+		cachedBundle ? { data: cachedBundle.seasons } : null,
+	);
+	const [initialEpisodes, setInitialEpisodes] = useState(() =>
+		initialCachedSeasonUuid
+			? getCachedSeasonSlim(initialCachedSeasonUuid) || null
+			: null,
+	);
+	const [loading, setLoading] = useState(!cachedBundle);
+	const [error, setError] = useState(false);
 
-export default async function ShowPage({ params }) {
-	const { showuuid } = await params;
-	const showInfo = await getShowInfoFromSlug(showuuid);
-	if (!showInfo) notFound();
+	useEffect(() => {
+		window.scrollTo(0, 0);
+	}, [showuuid]);
 
-	const showData = await getShowSeasons(showInfo.uuid);
-	const initialSeason = showData.data[0];
-	const initialEpisodes = initialSeason
-		? await getInitialSeasonEpisodes(initialSeason.uuid)
-		: [];
+	useEffect(() => {
+		if (!showInfo) return;
+		document.title = `${makeTitle(showuuid)} // rt-archive`;
+
+		let cancelled = false;
+		const cached = getCachedShowBundle(showuuid);
+		if (cached) {
+			setShowData({ data: cached.seasons });
+			const firstSeasonUuid = cached.seasons?.[0]?.uuid;
+			const cachedEps = firstSeasonUuid
+				? getCachedSeasonSlim(firstSeasonUuid)
+				: [];
+			if (cachedEps) {
+				setInitialEpisodes(cachedEps);
+				setLoading(false);
+				return;
+			}
+		} else {
+			setShowData(null);
+			setInitialEpisodes(null);
+			setLoading(true);
+		}
+		setError(false);
+
+		fetchShowBundle(showuuid)
+			.then(async (bundle) => {
+				if (cancelled) return;
+				const seasons = bundle?.seasons || [];
+				setShowData({ data: seasons });
+				const firstSeason = seasons[0];
+				if (firstSeason?.uuid) {
+					const eps = await fetchSeasonSlim(firstSeason.uuid);
+					if (!cancelled) setInitialEpisodes(eps);
+				} else {
+					setInitialEpisodes([]);
+				}
+			})
+			.catch((err) => {
+				console.error("Failed to load show bundle:", err);
+				if (!cancelled) setError(true);
+			})
+			.finally(() => {
+				if (!cancelled) setLoading(false);
+			});
+
+		return () => {
+			cancelled = true;
+		};
+	}, [showuuid, showInfo]);
+
+	if (!showInfo) {
+		return <NotFound />;
+	}
 
 	return (
 		<>
 			<NavBar previousLink='/' title='rt-archive / show' hideBorder />
 			<ShowInfo show={showInfo} />
-			<ShowPageClientSide
-				key={showuuid}
-				showSlug={showuuid}
-				initialShowData={showData}
-				initialEpisodes={initialEpisodes}
-			/>
+			{showData ? (
+				<ShowPageClientSide
+					key={showuuid}
+					showSlug={showuuid}
+					initialShowData={showData}
+					initialEpisodes={initialEpisodes}
+				/>
+			) : error ? (
+				<p className='text-center text-color-secondary my-8'>
+					Could not load seasons. Please refresh and try again.
+				</p>
+			) : loading ? (
+				<div className='my-8 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4'>
+					{Array.from({ length: 8 }).map((_, idx) => (
+						<div
+							key={idx}
+							className='aspect-video rounded-lg bg-color-primary animate-pulse'
+						/>
+					))}
+				</div>
+			) : null}
 		</>
 	);
 }

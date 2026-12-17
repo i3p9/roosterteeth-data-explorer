@@ -1,10 +1,10 @@
-"use client";
 import React, { useEffect, useRef, useState } from "react";
 import {
 	makeTitle,
 	formatSecondsToDuration,
 } from "@/data/utils/utils";
-import Link from "next/link";
+import { Link } from "react-router";
+import { prefetchEpisodeBySlug } from "@/lib/archiveCdn";
 import styles from "./SeasonEpisodeContainer.module.css";
 import { CloudAvailable, CloudUnavailable } from "../../svgs/Cloud";
 
@@ -35,10 +35,9 @@ const SeasonEpisodeContainer = (props) => {
 		<>
 			<div>
 				<Link
-					href={{
-						pathname: `/watch/${episodeId}`,
-						query: { data: JSON.stringify(episode) },
-					}}
+					to={`/watch/${episodeId}`}
+					onMouseEnter={() => prefetchEpisodeBySlug(episodeId)}
+					onFocus={() => prefetchEpisodeBySlug(episodeId)}
 				>
 					<div
 						className={`flex flex-col ${

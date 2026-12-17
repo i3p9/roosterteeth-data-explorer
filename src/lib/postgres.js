@@ -1,13 +1,13 @@
 import { Client } from "pg";
 
-// A module-level pool would share sockets across Worker requests.
-export async function queryPostgres(query, values) {
+// Workers use request-scoped connections; accepts Cloudflare env or process.env.
+export async function queryPostgres(query, values, env = process.env) {
 	const client = new Client({
-		user: process.env.PG_DB_USER,
-		host: process.env.PG_DB_HOST,
-		database: process.env.PG_DB_NAME,
-		password: process.env.PG_DB_PASSWORD,
-		port: process.env.PG_DB_PORT,
+		user: env.PG_DB_USER,
+		host: env.PG_DB_HOST,
+		database: env.PG_DB_NAME,
+		password: env.PG_DB_PASSWORD,
+		port: env.PG_DB_PORT,
 		connectionTimeoutMillis: 10000,
 	});
 

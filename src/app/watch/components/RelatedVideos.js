@@ -1,10 +1,10 @@
-import React, { useEffect, useState, useCallback } from "react";
+import React from "react";
 import { FirstBadgeUnStyled } from "@/app/components/atoms/Badges/Badges";
 import {
 	dateTimeToRelative,
 	formatSecondsToDuration,
 } from "@/data/utils/utils";
-import axios from "axios";
+import { prefetchEpisodeBySlug } from "@/lib/archiveCdn";
 
 const EpisodeCard = ({
 	episode,
@@ -15,12 +15,21 @@ const EpisodeCard = ({
 
 	const handleClick = (e) => {
 		e.preventDefault();
-		updatePath(episode?.attributes.slug, episode);
+		updatePath(episode?.attributes.slug);
 		setNowPlayingEpisodeSlug(episode?.attributes.slug);
 	};
 
+	const handlePrefetch = () => {
+		if (episode?.attributes?.slug) {
+			prefetchEpisodeBySlug(episode.attributes.slug);
+		}
+	};
+
 	return (
-		<div className='flex gap-2 hover:scale-[1.02] transition-transform duration-300 ease-in-out'>
+		<div
+			className='flex gap-2 hover:scale-[1.02] transition-transform duration-300 ease-in-out'
+			onMouseEnter={handlePrefetch}
+		>
 			<a
 				href={episodeUrl}
 				className='relative w-40 h-24 flex-shrink-0'
@@ -64,45 +73,13 @@ const EpisodeCard = ({
 	);
 };
 
-const RelatedVideos = ({ uuid, setNowPlayingEpisodeSlug }) => {
-	const [relatedVideos, setRelatedVideos] = useState([]);
-	const [loading, setLoading] = useState(true);
-
-	const updatePath = (episodeSlug, episode) => {
-		let newPath = `/watch/${episodeSlug}`;
-		if (episode) {
-			newPath += `?data=${encodeURIComponent(
-				JSON.stringify(episode)
-			)}`;
-		}
-		window.history.replaceState(null, "", newPath);
-	};
-
-	const geRelatedViedeosByUuid = useCallback(async () => {
-		setRelatedVideos([]);
-		setLoading(true);
-		try {
-			const response = await axios.get(`/api/v1/recommendation`, {
-				params: { uuid: uuid, limit: 15 },
-			});
-			if (response.data.documents) {
-				setRelatedVideos(response.data.documents);
-			}
-		} catch (error) {
-			console.error(error);
-		} finally {
-			setLoading(false);
-		}
-	}, [uuid]);
-
-	useEffect(() => {
-		if (uuid) {
-			geRelatedViedeosByUuid();
-		}
-	}, [geRelatedViedeosByUuid, uuid]);
-
-	const getEpisodeUrl = (episodeSlug) => {
-		return `/watch/${episodeSlug}`;
+const RelatedVideos = ({
+	relatedVideos = [],
+	loading = false,
+	setNowPlayingEpisodeSlug,
+}) => {
+	const updatePath = (episodeSlug) => {
+		window.history.replaceState(null, "", `/watch/${episodeSlug}`);
 	};
 
 	return (

@@ -11,7 +11,7 @@ import ChannelSelector from "./components/atoms/ChannelSelector/ChannelSelector"
 import Fuse from "fuse.js";
 import { motion } from "framer-motion";
 import ShowGrid from "./components/molecules/ShowGrid/ShowGrid";
-import { useSearchParams } from "next/navigation";
+import { useSearchParams } from "react-router";
 import ContinueWatchingHome from "./components/molecules/ContinueWatchingHome/ContinueWatchingHome";
 
 const ShowGridSkeleton = () => {
@@ -65,7 +65,7 @@ const BrowseAllShows = () => {
 
 const BrowseAllShowsContent = () => {
 	const masterShowData = masterList.data;
-	const searchParams = useSearchParams();
+	const [searchParams] = useSearchParams();
 	const queryString = searchParams.toString();
 
 	const [exclusiveFilterValue, setExclusiveFilterValue] = useState(

@@ -1,11 +1,10 @@
-"use client";
-import { useParams } from "next/navigation";
+import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
 import "reactjs-popup/dist/index.css";
 import NavBar from "@/app/components/molecules/NavBar/NavBar";
 import DownloadHelpPopUp from "@/app/components/atoms/DownloadHelpPopUp/DownloadHelpPopUp";
-import axios from "axios";
+import { fetchSeasonFullBySlug } from "@/lib/archiveCdn";
 import DataEpisodeContainer from "@/app/components/atoms/DataEpisodeContainer/DataEpisodeContainer";
 import DataEpisodeContainerSkeleton from "@/app/components/atoms/DataEpisodeContainer/DataEpisodeContainerSkeleton";
 import DisplayTitleMessage from "@/app/components/atoms/DisplayTitleMessage/DisplayTitleMessage";
@@ -46,27 +45,22 @@ function SeasonPage() {
 		const fetchSeasonDataNext = async () => {
 			try {
 				setSeasonLoading(true);
-				const response = await axios.get("/api/v1/episodes", {
-					params: { season_slug: seasonSlug },
-				});
-				if (response) {
-					setSeasonData(response.data.documents);
-					if (response.data.documents.length > 0) {
-						const firstDocument = response.data.documents[0];
-						if (
-							firstDocument.archive &&
-							firstDocument.archive.status === "dark"
-						) {
-							setIsUnavailable(true);
-						}
+				const docs = await fetchSeasonFullBySlug(seasonSlug);
+				setSeasonData(docs);
+				if (docs.length > 0) {
+					const firstDocument = docs[0];
+					if (
+						firstDocument.archive &&
+						firstDocument.archive.status === "dark"
+					) {
+						setIsUnavailable(true);
 					}
 				}
+				setSeasonNetworkError(false);
 			} catch (error) {
 				console.error(error);
-				setSeasonLoading(false);
 				setSeasonNetworkError(true);
 			} finally {
-				setSeasonNetworkError(false);
 				setSeasonLoading(false);
 			}
 		};

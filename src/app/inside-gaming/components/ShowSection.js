@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import Link from "next/link";
+import { Link } from "react-router";
 import EpisodeCard from "./EpisodeCard";
 import { getProperShowName } from "../data/utils";
 
@@ -19,7 +19,7 @@ const ShowSection = ({ show, index, maxEpisodes = 5 }) => {
 					{getProperShowName(show.show_slug)}
 				</h2>
 				<Link 
-					href={`/inside-gaming/show/${show.show_slug}`}
+					to={`/inside-gaming/show/${show.show_slug}`}
 					className="text-sm text-blue-600 hover:text-blue-800 font-medium"
 				>
 					see all

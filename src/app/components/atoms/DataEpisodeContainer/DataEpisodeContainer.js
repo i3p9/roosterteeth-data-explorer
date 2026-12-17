@@ -7,7 +7,7 @@ import {
 } from "../Badges/Badges";
 import DownloadButton from "../DownloadButton/DownloadButton";
 import { GoLinkExternal } from "react-icons/go";
-import Link from "next/link";
+import { Link } from "react-router";
 import {
 	formatSecondToRunTime,
 	formatSecondsToDuration,
@@ -39,12 +39,7 @@ const DataEpisodeContainer = ({ episode }) => {
 				<div className=' p-2 bg-color-primary rounded flex items-start'>
 					<div className='self-center relative mr-2 2-4/12 md:w-2/12'>
 						{episode.archive ? (
-							<Link
-								href={{
-									pathname: `/watch/${episode?.attributes.slug}`,
-									query: { data: JSON.stringify(episode) },
-								}}
-							>
+							<Link to={`/watch/${episode?.attributes.slug}`}>
 								<img
 									src={thumbnailUrl}
 									alt={`Episode Thumbnail for ${episode?.attributes.title}`}
@@ -90,29 +85,31 @@ const DataEpisodeContainer = ({ episode }) => {
 							<div className='flex gap-8 mt-1'>
 								<p className='hidden md:block text-xs font-medium text-color-faded'>
 									RoosterTeeth Link:{" "}
-									<Link
+									<a
 										className='text-xs font-medium link-color-primary'
 										target='_blank'
+										rel='noreferrer'
 										href={`https://roosterteeth.com/watch/${episode?.attributes.slug}`}
 									>
 										Click here{" "}
 										<GoLinkExternal style={{ display: "inline" }} />
-									</Link>
+									</a>
 								</p>
 								<p className='text-xs font-medium text-color-faded'>
 									Archive Link:{" "}
 									{episode?.archive ? (
 										<>
-											<Link
+											<a
 												className='text-xs font-medium link-color-primary'
 												target='_blank'
+												rel='noreferrer'
 												href={`https://archive.org/details/roosterteeth-${episode?.id}`}
 											>
 												Click here{" "}
 												<GoLinkExternal
 													style={{ display: "inline" }}
 												/>
-											</Link>
+											</a>
 										</>
 									) : (
 										<span className='text-blue-200 dark:text-blue-900'>

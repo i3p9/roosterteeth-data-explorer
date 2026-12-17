@@ -1,6 +1,7 @@
-"use client";
-
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
+const BASE_URL =
+	import.meta.env.NEXT_PUBLIC_BASE_URL ||
+	import.meta.env.VITE_BASE_URL ||
+	(typeof window !== "undefined" ? window.location.origin : "");
 
 export default function HealthPage() {
 	return (

@@ -1,34 +1,25 @@
 {
   "name": "browse-rt",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "packageManager": "pnpm@10.15.1",
   "engines": {
     "node": "24.x"
   },
+  "type": "module",
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "next lint",
-    "dev:vinext": "vite dev --port 3001",
-    "build:vinext": "vite build && node scripts/check-prerender.mjs",
-    "start:vinext": "vite preview",
-    "deploy:vinext": "pnpm run build:vinext && vinext-cloudflare deploy --skip-build",
-    "deploy:bootstrap": "pnpm run build:vinext && cf deploy --prebuilt --force",
-    "check:vinext": "vinext check",
-    "test:cloudflare": "node tests/cloudflare-smoke.mjs",
-    "test:cache": "node --test tests/public-api-cache.test.mjs",
-    "test:database": "node --test tests/mongodb-lifecycle.test.mjs"
+    "dev": "vite",
+    "dev:api": "wrangler dev --port 8787",
+    "build": "vite build",
+    "preview": "vite build && wrangler dev --port 4173",
+    "deploy": "vite build && wrangler deploy",
+    "test": "node --test tests/archive-api.test.mjs tests/public-api-cache.test.mjs",
+    "test:cloudflare": "node tests/cloudflare-smoke.mjs"
   },
   "dependencies": {
     "@headlessui/react": "2.2.10",
-    "@pinecone-database/pinecone": "^4.1.0",
-    "@supabase/ssr": "^0.4.0",
     "@supabase/supabase-js": "^2.44.3",
-    "@types/react": "^19.3.0",
     "@videojs/react": "10.0.0-beta.11",
-    "@vinext/cloudflare": "1.3.4",
     "axios": "^1.6.8",
     "clsx": "^2.1.0",
     "date-fns": "^4.1.0",
@@ -36,9 +27,6 @@
     "fuse.js": "^7.0.0",
     "hono": "^5.0.3",
     "lodash": "^4.17.21",
-    "mongodb": "^6.20.0",
-    "next": "15.5.29",
-    "next-themes": "0.4.6",
     "pg": "^8.16.3",
     "prop-types": "^15.8.1",
     "react": "19.3.1",
@@ -47,27 +35,20 @@
     "react-hot-toast": "^2.4.1",
     "react-icons": "^5.0.1",
     "react-infinite-scroll-component": "^6.1.0",
-    "react-server-dom-webpack": "19.3.1",
-    "reactjs-popup": "^2.0.6",
-    "vinext": "1.4.5"
+    "react-router": "^7.6.0",
+    "reactjs-popup": "^2.0.6"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "2.0.0-beta.v.17",
-    "@typescript-eslint/parser": "^8.72.2",
+    "@types/react": "^19.3.0",
     "@vitejs/plugin-react": "6.3.0",
-    "@vitejs/plugin-rsc": "0.5.39",
     "autoprefixer": "^10.4.19",
-    "cf": "1.0.0-beta.32",
     "eslint": "^8.57.0",
-    "eslint-config-next": "15.5.29",
     "playwright": "1.65.1",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.3",
     "vite": "8.3.0",
-    "vite-css-modules": "1.16.1",
     "wrangler": "^4.174.0"
   },
-  "type": "module",
   "pnpm": {
     "onlyBuiltDependencies": [
       "workerd"

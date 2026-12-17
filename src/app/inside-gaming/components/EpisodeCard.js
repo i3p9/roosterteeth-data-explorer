@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import Link from "next/link";
+import { Link } from "react-router";
 import { formatSecondsToDuration } from "@/data/utils/utils";
 
 const EpisodeCard = ({ episode, showSlug, variant = "default" }) => {
@@ -17,7 +17,7 @@ const EpisodeCard = ({ episode, showSlug, variant = "default" }) => {
 				whileHover={{ scale: 1.01 }}
 				className='bg-color-primary rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer'
 			>
-				<Link href={`/inside-gaming/watch/${episode.id}`}>
+				<Link to={`/inside-gaming/watch/${episode.id}`}>
 					<div className='flex h-16'>
 						<div className='relative w-1/3 flex-shrink-0'>
 							<img
@@ -56,7 +56,7 @@ const EpisodeCard = ({ episode, showSlug, variant = "default" }) => {
 			whileHover={{ scale: 1.02 }}
 			className='bg-color-primary rounded-lg shadow-sm hover:shadow-md transition-shadow cursor-pointer'
 		>
-			<Link href={`/inside-gaming/watch/${episode.id}`}>
+			<Link to={`/inside-gaming/watch/${episode.id}`}>
 				{/* Mobile layout - horizontal */}
 				<div className='flex sm:hidden'>
 					<div className='relative w-1/3 flex-shrink-0'>

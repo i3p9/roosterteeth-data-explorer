@@ -1,8 +1,8 @@
 import React, { useMemo, useRef, useState } from "react";
 import Fuse from "fuse.js";
 import { motion } from "framer-motion";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { Link } from "react-router";
+import { prefetchShowBundle } from "@/lib/archiveCdn";
 import { FirstBadgeOnPoster } from "../../atoms/Badges/Badges";
 import LazyImage from "../../atoms/LazyImage/LazyImage";
 
@@ -13,7 +13,6 @@ const ShowGrid = ({
 	channelFilterValue,
 	searchTerm,
 }) => {
-	const router = useRouter();
 	const allShowData = useMemo(() => {
 		let filteredData = [...masterList.data];
 
@@ -75,13 +74,12 @@ const ShowGrid = ({
 							className='relative shadow-lg dark:shadow-none'
 						>
 							<Link
-								href={`/show/${item?.attributes.slug}`}
-								prefetch={false}
+								to={`/show/${item?.attributes.slug}`}
 								onMouseEnter={() =>
-									router.prefetch(`/show/${item.attributes.slug}`)
+									prefetchShowBundle(item.attributes.slug)
 								}
 								onFocus={() =>
-									router.prefetch(`/show/${item.attributes.slug}`)
+									prefetchShowBundle(item.attributes.slug)
 								}
 							>
 								<LazyImage

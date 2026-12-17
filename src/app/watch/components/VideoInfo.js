@@ -1,5 +1,5 @@
 import React, { memo } from "react";
-import Link from "next/link";
+import { Link } from "react-router";
 import DownloadButton from "@/app/components/atoms/DownloadButton/DownloadButton";
 import CommentSection from "../components/CommentSection";
 import { formatSecondToRunTime, makeTitle } from "@/data/utils/utils";
@@ -30,7 +30,7 @@ const VideoInfo = ({
 						}
 						className='font-medium text-md text-color-secondary hover:underline'
 					>
-						<Link href={`/show/${episode?.attributes.show_slug}`}>
+						<Link to={`/show/${episode?.attributes.show_slug}`}>
 							{episode?.attributes.show_title}{" "}
 							{episode?.attributes.season_number && (
 								<span>
@@ -45,7 +45,7 @@ const VideoInfo = ({
 			<div className='w-100 flex flex-col lg:flex-row gap-2 lg:justify-between rounded-lg p-2 bg-color-faded'>
 				<Link
 					className='flex items-center p-1 bg-color-hover hover:rounded-lg transition-all duration-400'
-					href={`/?channel=${episode?.attributes.channel_slug}`}
+					to={`/?channel=${episode?.attributes.channel_slug}`}
 				>
 					<img
 						alt={`logo of channel ${episode?.attributes.channel_slug}`}

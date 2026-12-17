@@ -2,7 +2,7 @@
 import PropTypes from "prop-types";
 import { HeartFill, HeartOutline } from "../../svgs/Heart";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router";
 
 const LikedButton = ({
 	onClickAction,
@@ -11,7 +11,7 @@ const LikedButton = ({
 	isLikedLoading,
 }) => {
 	const [showDialog, setShowDialog] = useState(false);
-	const router = useRouter();
+	const navigate = useNavigate();
 
 	const handleClick = () => {
 		if (!isLoggedIn) {
@@ -52,7 +52,7 @@ const LikedButton = ({
 						</p>
 						<div className='flex gap-4'>
 							<button
-								onClick={() => router.push("/login")}
+								onClick={() => navigate("/login")}
 								className='button-primary px-4 py-2'
 							>
 								Log In

@@ -8,7 +8,7 @@ import {
 import NavBar from "../components/molecules/NavBar/NavBar";
 import FilteredShowListBulk from "../components/molecules/FilteredShowListBulk/FiltertedShowListBulk";
 import ChannelSelector from "../components/atoms/ChannelSelector/ChannelSelector";
-import masterList from "/src/data/master.json";
+import masterList from "@/data/master.json";
 import Fuse from "fuse.js";
 
 export default function Home() {
