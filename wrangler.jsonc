@@ -4,6 +4,12 @@
   "main": "src/worker.js",
   "compatibility_date": "2026-11-15",
   "preview_urls": false,
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    }
+  },
   "build": {
     "command": "pnpm run build",
     "watch_dir": []

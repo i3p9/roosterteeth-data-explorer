@@ -4,7 +4,7 @@
 
 ## Current Production State
 - **Live site:** `https://rtarchive.xyz` (Cloudflare Workers Builds: `pnpm run build` + `pnpm exec wrangler deploy`)
-- **Active branch:** `chore/upgrade-packages` (branched off `main`; ready to review/commit/merge)
+- **Active branch:** `main` (package upgrades & pnpm 12 merged)
 - **Cost & Secrets:** **$0/month** Cloudflare Free tier. **Zero** build secrets and **zero** runtime secrets.
 - **Bindings (`wrangler.jsonc`):**
   - `DB` → Cloudflare D1 `rtarchive-catalog` (`f08040b7-2394-4fa1-ac66-9393aec2192a`, ENAM, Read Replication enabled)
@@ -33,4 +33,4 @@
 - **External Service Cleanup (User Dashboard):** Retire MongoDB Atlas, Pinecone, Supabase, Vercel (if linked), and delete old Cloudflare Worker runtime secrets once the final commits deploy.
 
 ## Next Step
-- Review diff on `chore/upgrade-packages` (`engines.node` widened to `>=24`, verified on Node `24.15.0` & `26.15.0`), then commit, push, and merge to `main`.
+- Ready for next feature or cleanup (e.g., local-first Custom Playlists or external service cleanup).
