@@ -3,6 +3,8 @@ import test from "node:test";
 import { DatabaseSync } from "node:sqlite";
 import { buildAutocompleteMatch, buildSearchMatch } from "../src/api/fts.js";
 import { createArchiveApi, isArchiveApiRequest } from "../src/api/archiveApi.js";
+import { registerUtilityRoutes } from "../src/api/loveApi.js";
+import { sortSeasonsForDisplay } from "../src/lib/archiveCdn.js";
 
 function createSqliteD1Shim(sqlite) {
 	const makeSession = () => ({
@@ -65,6 +67,10 @@ function buildTestEnv() {
 			content_rowid='rowid',
 			tokenize='unicode61 remove_diacritics 2',
 			prefix='2 3'
+		);
+		CREATE TABLE video_likes (
+			video_id TEXT PRIMARY KEY,
+			likes INTEGER NOT NULL DEFAULT 0
 		);
 	`);
 
@@ -311,4 +317,63 @@ test("Hono archive API serves shows, seasons, episodes (including -bonus), recs,
 	res = await req("/api/v1/threads?parent_id=c1&video_id=ep-uuid-1");
 	assert.equal(res.status, 200);
 	assert.equal((await res.json()).replies[0].comment_id, "r1");
+});
+
+test("Utility API serves /api/v1/love (upsert, clamp, validation) and guards /api/v1/subtitle", async () => {
+	const app = createArchiveApi();
+	registerUtilityRoutes(app);
+	const env = buildTestEnv();
+	const req = (path, init) => app.fetch(new Request(`https://rtarchive.xyz${path}`, init), env);
+
+	// Initial love count is 0 with no-store
+	let res = await req("/api/v1/love?video_id=ep-uuid-1");
+	assert.equal(res.status, 200);
+	assert.equal(res.headers.get("cache-control"), "no-store");
+	assert.deepEqual(await res.json(), { video_id: "ep-uuid-1", likes: 0 });
+
+	// Invalid video_id rejected
+	res = await req("/api/v1/love?video_id=bad/id!");
+	assert.equal(res.status, 400);
+
+	// POST increments and upserts
+	res = await req("/api/v1/love", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ video_id: "ep-uuid-1", delta: 5 }),
+	});
+	assert.equal(res.status, 200);
+	assert.equal(res.headers.get("cache-control"), "no-store");
+	assert.deepEqual(await res.json(), { video_id: "ep-uuid-1", likes: 5 });
+
+	// Delta is clamped to [1, 20]
+	res = await req("/api/v1/love", {
+		method: "POST",
+		headers: { "Content-Type": "application/json" },
+		body: JSON.stringify({ video_id: "ep-uuid-1", delta: 999 }),
+	});
+	assert.equal(res.status, 200);
+	assert.deepEqual(await res.json(), { video_id: "ep-uuid-1", likes: 25 });
+
+	res = await req("/api/v1/love?video_id=ep-uuid-1");
+	assert.deepEqual(await res.json(), { video_id: "ep-uuid-1", likes: 25 });
+
+	// Subtitle allowlist blocks non-archive.org hosts
+	res = await req("/api/v1/subtitle?url=https://evil.example.com/sub.vtt");
+	assert.equal(res.status, 403);
+	res = await req("/api/v1/subtitle");
+	assert.equal(res.status, 400);
+});
+
+test("sortSeasonsForDisplay puts latest regular season first and pushes Bonus Content to the end", () => {
+	const input = [
+		{ uuid: "bonus-content-f-kface", attributes: { number: 99, slug: "bonus-content-f-kface", title: "Bonus Content" } },
+		{ uuid: "s1", attributes: { number: 1, slug: "f-kface-season-1", title: "Season 1" } },
+		{ uuid: "s6", attributes: { number: 6, slug: "f-kface-season-6", title: "Season 6" } },
+		{ uuid: "s3", attributes: { number: 3, slug: "f-kface-season-3", title: "Season 3" } },
+	];
+	const sorted = sortSeasonsForDisplay(input);
+	assert.deepEqual(
+		sorted.map((s) => s.uuid),
+		["s6", "s3", "s1", "bonus-content-f-kface"],
+	);
 });
