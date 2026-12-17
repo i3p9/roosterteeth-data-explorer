@@ -57,8 +57,7 @@ export const getSingleEpisode = async (uuid) => {
 export const getRandomEpisodes = async (channel_id) => {
     let config = {
         method: 'get',
-        maxBodyLength: Infinity,
-        url: `https://roosterteeth.fhm.workers.dev/random?channel=${channel_id}`,
+        url: `/api/v1/random?channel_id=${encodeURIComponent(channel_id)}`,
         headers: {
             'Accept': 'application/json, text/plain, */*'
         }
