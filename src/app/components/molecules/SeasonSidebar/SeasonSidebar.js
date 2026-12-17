@@ -35,7 +35,7 @@ const SeasonSideBar = ({
 				} bg-color-secondary p-4 text-left w-full flex items-center`}
 				onClick={toggleEpisodeList}
 			>
-				<div className='flex flex-col flex-grow'>
+				<div className='flex flex-col grow'>
 					{nextEpisodes?.length > 0 ? (
 						isEpisodeListOpen ? (
 							<h2 className='text-base font-semibold'>
@@ -146,20 +146,20 @@ const SeasonSideBar = ({
 													index + 1
 												)}
 											</p>
-											<div className='relative w-24 h-[54px] flex-shrink-0 overflow-hidden rounded-lg border bg-zinc-900'>
+											<div className='relative w-24 h-[54px] shrink-0 overflow-hidden rounded-lg border bg-zinc-900'>
 												<img
 													alt='Episode thumbnail'
 													loading='lazy'
 													className='w-full h-full object-cover'
 													src={`https://cdn.rtarchive.xyz/thumbs_medium/${episode?.uuid}.jpg`}
 												/>
-												<div className='absolute bottom-1 right-1 bg-black bg-opacity-75 text-white text-xs px-1 rounded'>
+												<div className='absolute bottom-1 right-1 bg-black/75 text-white text-xs px-1 rounded'>
 													{formatSecondsToDuration(
 														episode?.attributes?.length
 													)}
 												</div>
 											</div>
-											<div className='flex flex-col flex-grow w-8.5/12 text-left'>
+											<div className='flex flex-col grow w-8.5/12 text-left'>
 												<p
 													className='line-clamp-1 text-sm'
 													title={episode.attributes.title}

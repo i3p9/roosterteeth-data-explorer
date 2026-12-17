@@ -13,7 +13,7 @@ import {
 	formatSecondsToDuration,
 } from "@/data/utils/utils";
 import DataEpisodeContainerSkeleton from "./DataEpisodeContainerSkeleton";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const DataEpisodeContainer = ({ episode }) => {
 	// if (!seasonData) {
@@ -65,7 +65,7 @@ const DataEpisodeContainer = ({ episode }) => {
 					</div>
 					<div className='p-1 w-8/12 md:w-10/12'>
 						<div>
-							<div className='font-semibold text-xs md:text-lg leading-1 line-clamp-2'>
+							<div className='font-semibold text-xs md:text-lg line-clamp-2'>
 								{episode?.attributes.title}
 							</div>
 							<div className='hidden md:block text-color-secondary text-xs md:text-sm'>

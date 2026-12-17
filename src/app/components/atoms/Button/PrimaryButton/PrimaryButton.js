@@ -1,6 +1,5 @@
 import React from "react";
 import toast from "react-hot-toast";
-import PropTypes from "prop-types";
 
 const PrimaryButton = ({
 	title,
@@ -50,16 +49,6 @@ const PrimaryButton = ({
 			</div>
 		</>
 	);
-};
-
-PrimaryButton.propTypes = {
-	title: PropTypes.string,
-	shortTitle: PropTypes.string,
-	onClickFunc: PropTypes.func,
-	successToastMessage: PropTypes.string,
-	failedToastMessage: PropTypes.string,
-	startIcon: PropTypes.element,
-	endIcon: PropTypes.element,
 };
 
 export default PrimaryButton;

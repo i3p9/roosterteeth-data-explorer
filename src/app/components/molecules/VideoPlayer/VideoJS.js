@@ -5,7 +5,7 @@ import { createPlayer, videoFeatures } from "@videojs/react";
 import { VideoSkin, Video } from "@videojs/react/video";
 import { useEffect, useRef } from "react";
 
-const Player = createPlayer({ features: videoFeatures });
+const { Player, useMedia } = createPlayer({ features: videoFeatures });
 
 export { Player };
 
@@ -18,7 +18,7 @@ export const VideoPlayer = ({
 	onLoadedMetadata,
 }) => {
 	return (
-		<Player.Provider>
+		<Player>
 			<VideoSkin className='aspect-video'>
 				<Video src={src} autoPlay={autoPlay} playsInline>
 					{subtitles.map((track, index) => (
@@ -31,54 +31,18 @@ export const VideoPlayer = ({
 						/>
 					))}
 				</Video>
-				<ClickToPlay />
 			</VideoSkin>
 			<PlayerEventBridge
 				onTimeUpdate={onTimeUpdate}
 				onEnded={onEnded}
 				onLoadedMetadata={onLoadedMetadata}
 			/>
-		</Player.Provider>
-	);
-};
-
-const ClickToPlay = () => {
-	const media = Player.useMedia();
-	const store = Player.usePlayer();
-
-	const handleClick = () => {
-		if (!media) return;
-		if (media.paused) {
-			store.play();
-		} else {
-			store.pause();
-		}
-	};
-
-	const handleDoubleClick = () => {
-		if (!document.fullscreenElement) {
-			media?.closest("[data-media-root]")?.requestFullscreen?.();
-		} else {
-			document.exitFullscreen?.();
-		}
-	};
-
-	return (
-		<div
-			onClick={handleClick}
-			onDoubleClick={handleDoubleClick}
-			style={{
-				position: "absolute",
-				inset: 0,
-				zIndex: 1,
-				cursor: "pointer",
-			}}
-		/>
+		</Player>
 	);
 };
 
 const PlayerEventBridge = ({ onTimeUpdate, onEnded, onLoadedMetadata }) => {
-	const media = Player.useMedia();
+	const media = useMedia();
 	const intervalRef = useRef(null);
 	const onTimeUpdateRef = useRef(onTimeUpdate);
 	const onEndedRef = useRef(onEnded);

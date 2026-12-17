@@ -48,7 +48,7 @@ export const UnavailableBadge = () => {
 	);
 };
 
-import { PiArchiveTrayBold } from "react-icons/pi";
+import { PiArchiveBold } from "react-icons/pi";
 
 export const ArchivedPercentageBadge = ({
 	percentage,
@@ -83,7 +83,7 @@ export const ArchivedPercentageBadge = ({
 				{percentage.toFixed(2)}% Archived
 			</span>
 			<span className='block md:hidden'>
-				<PiArchiveTrayBold style={{ display: "inline" }} />{" "}
+				<PiArchiveBold style={{ display: "inline" }} />{" "}
 				{percentage.toFixed()}%
 			</span>
 		</div>

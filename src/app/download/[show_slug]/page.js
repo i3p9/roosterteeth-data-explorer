@@ -16,7 +16,7 @@ import {
 import NavBar from "@/app/components/molecules/NavBar/NavBar";
 import BrowseSeasonContainer from "@/app/components/atoms/BrowseSeasonContainer/BrowseSeasonContainer";
 import BulkDownloadButton from "@/app/components/atoms/BulkDownloadButton/BulkDownloadButton";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import DownloadHelp from "@/app/components/molecules/DownloadHelp/DownloadHelp";
 import {
 	NumberOfEpisodesBadgeBig,

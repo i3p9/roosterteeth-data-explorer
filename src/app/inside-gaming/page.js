@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import NavBar from "../components/molecules/NavBar/NavBar";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import compressedMaster from "./data/compressed_master.json";
 import ShowSection from "./components/ShowSection";
 import WhatIsThis from "./components/WhatIsThis";

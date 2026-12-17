@@ -1,6 +1,26 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+	--animate-border-spin: border-spin 7s linear infinite;
+	--animate-fade-in: fade-in 1s ease-in-out;
+
+	@keyframes border-spin {
+		100% {
+			transform: rotate(-360deg);
+		}
+	}
+
+	@keyframes fade-in {
+		0% {
+			opacity: 0;
+		}
+		100% {
+			opacity: 1;
+		}
+	}
+}
 
 @font-face {
 	font-family: "Mona Sans";
@@ -8,6 +28,49 @@
 	font-weight: 200 900;
 	font-stretch: 75% 125%;
 	font-display: swap;
+}
+
+@layer base {
+	*,
+	::after,
+	::before,
+	::backdrop,
+	::file-selector-button {
+		border-color: var(--color-gray-200, currentcolor);
+	}
+
+	button:not(:disabled),
+	[role="button"]:not(:disabled) {
+		cursor: pointer;
+	}
+
+	:root {
+		--foreground-rgb: 0, 0, 0;
+		--background-start-rgb: 214, 219, 220;
+		--background-end-rgb: 255, 255, 255;
+	}
+
+	html {
+		scrollbar-gutter: stable;
+	}
+
+	body {
+		font-family: "Mona Sans", system-ui, -apple-system, sans-serif;
+		color: rgb(var(--foreground-rgb));
+		background: white;
+	}
+
+	ul {
+		list-style-type: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	li {
+		list-style-type: none;
+		margin: 0;
+		padding: 0;
+	}
 }
 
 @layer components {
@@ -94,73 +157,18 @@
 	}
 }
 
-@layer utilities {
-	.stretch-75 {
-		font-stretch: 75%;
-	}
-	.stretch-90 {
-		font-stretch: 90%;
-	}
-	.stretch-110 {
-		font-stretch: 110%;
-	}
-	.stretch-125 {
-		font-stretch: 125%;
-	}
+@utility stretch-75 {
+	font-stretch: 75%;
 }
 
-:root {
-	--foreground-rgb: 0, 0, 0;
-	--background-start-rgb: 214, 219, 220;
-	--background-end-rgb: 255, 255, 255;
+@utility stretch-90 {
+	font-stretch: 90%;
 }
 
-html {
-	scrollbar-gutter: stable;
+@utility stretch-110 {
+	font-stretch: 110%;
 }
 
-body {
-	font-family: "Mona Sans", system-ui, -apple-system, sans-serif;
-	color: rgb(var(--foreground-rgb));
-	background: white;
-}
-
-@layer utilities {
-	.text-balance {
-		text-wrap: balance;
-	}
-}
-
-@keyframes anvil {
-	0% {
-		transform: scale(1) translateY(0px);
-		opacity: 0;
-		box-shadow: 0 0 0 rgba(241, 241, 241, 0);
-	}
-	1% {
-		transform: scale(0.96) translateY(10px);
-		opacity: 0;
-		box-shadow: 0 0 0 rgba(241, 241, 241, 0);
-	}
-	100% {
-		transform: scale(1) translateY(0px);
-		opacity: 1;
-		box-shadow: 0 0 500px rgba(241, 241, 241, 0);
-	}
-}
-.popup-content {
-	-webkit-animation: anvil 0.3s cubic-bezier(0.38, 0.1, 0.36, 0.9)
-		forwards;
-}
-
-ul {
-	list-style-type: none;
-	margin: 0;
-	padding: 0;
-}
-
-li {
-	list-style-type: none;
-	margin: 0;
-	padding: 0;
+@utility stretch-125 {
+	font-stretch: 125%;
 }

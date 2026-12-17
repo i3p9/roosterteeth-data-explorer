@@ -1,5 +1,6 @@
 import { defineConfig, transformWithOxc } from "vite";
 import react from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import path from "node:path";
 
 function jsxInJsPlugin() {
@@ -17,7 +18,7 @@ function jsxInJsPlugin() {
 }
 
 export default defineConfig({
-	plugins: [jsxInJsPlugin(), react()],
+	plugins: [jsxInJsPlugin(), react(), tailwindcss()],
 	resolve: {
 		alias: {
 			"@": path.resolve(import.meta.dirname, "src"),

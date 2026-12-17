@@ -41,7 +41,7 @@ const VideoInfo = ({
 					</p>
 				</div>
 			</div>
-			<div className='w-100 flex flex-col lg:flex-row gap-2 lg:justify-between rounded-lg p-2 bg-color-faded'>
+			<div className='w-full flex flex-col lg:flex-row gap-2 lg:justify-between rounded-lg p-2 bg-color-faded'>
 				<Link
 					className='flex items-center p-1 bg-color-hover hover:rounded-lg transition-all duration-400'
 					to={`/?channel=${episode?.attributes.channel_slug}`}

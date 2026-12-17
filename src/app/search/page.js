@@ -6,7 +6,7 @@ import { sanitizeInput } from "@/data/utils/utils";
 import { channelsWithAllAsOption } from "@/data/utils/data";
 import { useNavigate } from "react-router";
 import SearchBarNew from "../components/molecules/SearchBarNew/SearchBarNew";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const SearchPage = () => {
 	const navigate = useNavigate();

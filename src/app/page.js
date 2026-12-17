@@ -9,7 +9,7 @@ import {
 } from "@/data/utils/data";
 import ChannelSelector from "./components/atoms/ChannelSelector/ChannelSelector";
 import Fuse from "fuse.js";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import ShowGrid from "./components/molecules/ShowGrid/ShowGrid";
 import { useSearchParams } from "react-router";
 import ContinueWatchingHome from "./components/molecules/ContinueWatchingHome/ContinueWatchingHome";

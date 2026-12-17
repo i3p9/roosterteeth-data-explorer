@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Link } from "react-router";
 import { formatSecondsToDuration } from "@/data/utils/utils";
 
@@ -19,7 +19,7 @@ const EpisodeCard = ({ episode, showSlug, variant = "default" }) => {
 			>
 				<Link to={`/inside-gaming/watch/${episode.id}`}>
 					<div className='flex h-16'>
-						<div className='relative w-1/3 flex-shrink-0'>
+						<div className='relative w-1/3 shrink-0'>
 							<img
 								src={thumbnailUrl}
 								alt={episode.title}
@@ -59,7 +59,7 @@ const EpisodeCard = ({ episode, showSlug, variant = "default" }) => {
 			<Link to={`/inside-gaming/watch/${episode.id}`}>
 				{/* Mobile layout - horizontal */}
 				<div className='flex sm:hidden'>
-					<div className='relative w-1/3 flex-shrink-0'>
+					<div className='relative w-1/3 shrink-0'>
 						<img
 							src={thumbnailUrl}
 							alt={episode.title}

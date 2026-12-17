@@ -2,7 +2,6 @@ import { Link, useLocation } from "react-router";
 import { useLayoutEffect, useState } from "react";
 import styles from "./NavBar.module.css";
 import { IoMdArrowBack } from "react-icons/io";
-import PropTypes from "prop-types";
 import { AiOutlineMail } from "react-icons/ai";
 import { IoHomeOutline, IoSearch } from "react-icons/io5";
 import { IoDownloadOutline } from "react-icons/io5";
@@ -184,13 +183,6 @@ const NavBar = ({
 			</nav>
 		</div>
 	);
-};
-
-NavBar.propTypes = {
-	title: PropTypes.string,
-	previousLink: PropTypes.any,
-	renderAdditionalMenu: PropTypes.bool,
-	hideBorder: PropTypes.bool,
 };
 
 export default NavBar;
