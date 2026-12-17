@@ -1,5 +1,5 @@
 import { createArchiveApi } from "./api/archiveApi.js";
-import { registerSecondaryRoutes } from "./api/userApi.js";
+import { registerUtilityRoutes } from "./api/loveApi.js";
 import { serveHtmlWithMeta } from "./api/ogRewriter.js";
 import { fetchPublicApi } from "./lib/publicApiCache.js";
 
@@ -15,10 +15,10 @@ app.use("/api/*", async (c, next) => {
 	if (origin && ALLOWED_ORIGINS.has(origin)) {
 		c.header("Access-Control-Allow-Origin", origin);
 		c.header("Access-Control-Allow-Credentials", "true");
-		c.header("Access-Control-Allow-Methods", "GET,DELETE,PATCH,POST,PUT,OPTIONS");
+		c.header("Access-Control-Allow-Methods", "GET,POST,OPTIONS");
 		c.header(
 			"Access-Control-Allow-Headers",
-			"X-CSRF-Token, X-Requested-With, Accept, Accept-Version, Content-Length, Content-MD5, Content-Type, Date, X-Api-Version, Authorization",
+			"Content-Type, Accept, X-Requested-With",
 		);
 		c.header("Vary", "Origin");
 		if (c.req.method === "OPTIONS") {
@@ -28,7 +28,7 @@ app.use("/api/*", async (c, next) => {
 	await next();
 });
 
-registerSecondaryRoutes(app);
+registerUtilityRoutes(app);
 
 export default {
 	async fetch(request, env, ctx) {

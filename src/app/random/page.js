@@ -82,9 +82,22 @@ const RandomPage = () => {
 			selectedChannel.uuid,
 			10,
 		);
+		const data = picked.map((item, index) => ({
+			option: String(index),
+			image: {
+				uri: `https://cdn.rtarchive.xyz/thumbs_medium/${item?.uuid}.jpg`,
+				landscape: true,
+				sizeMultiplier: 0.9,
+			},
+		}));
 		setEpisodes(picked);
+		setWheelData(data);
 		setLoading(false);
 	};
+
+	useEffect(() => {
+		document.title = "Random // rt-archive";
+	}, []);
 
 	useEffect(() => {
 		if (selectedChannel) {
@@ -92,23 +105,6 @@ const RandomPage = () => {
 		}
 		//eslint-disable-next-line
 	}, [selectedChannel]);
-
-	useEffect(() => {
-		if (episodes) {
-			const data = episodes.map((item, index) => ({
-				option: String(index),
-				image: {
-					uri: `https://cdn.rtarchive.xyz/thumbs_medium/${item?.uuid}.jpg`,
-					landscape: true,
-					sizeMultiplier: 0.9,
-				},
-			}));
-
-			setWheelData(data);
-			setLoading(false);
-		}
-		document.title = "Random // rt-archive";
-	}, [episodes]);
 
 	const handleSpinClick = () => {
 		if (!mustSpin) {

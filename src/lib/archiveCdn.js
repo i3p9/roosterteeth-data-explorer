@@ -34,6 +34,29 @@ export function getCachedShowBundle(slug) {
 	return showCache.get(slug);
 }
 
+function isBonusSeason(season) {
+	return (
+		Boolean(season?.uuid?.startsWith("bonus-content-")) ||
+		Boolean(season?.attributes?.slug?.startsWith("bonus-content-")) ||
+		season?.attributes?.number === 99
+	);
+}
+
+/**
+ * Orders seasons so index 0 is the latest regular season (e.g. Season 6) and
+ * Bonus Content stays cleanly separated at the end instead of taking the default slot.
+ */
+export function sortSeasonsForDisplay(seasons = []) {
+	const regular = [];
+	const bonus = [];
+	for (const s of seasons) {
+		if (isBonusSeason(s)) bonus.push(s);
+		else regular.push(s);
+	}
+	regular.sort((a, b) => (b.attributes?.number ?? 0) - (a.attributes?.number ?? 0));
+	return [...regular, ...bonus];
+}
+
 export async function fetchShowBundle(slug) {
 	if (!slug) return null;
 	if (showCache.has(slug)) return showCache.get(slug);
@@ -41,7 +64,14 @@ export async function fetchShowBundle(slug) {
 
 	const req = fetchCdnJson(`shows/${encodeURIComponent(slug)}.json`)
 		.then((data) => {
-			if (data) showCache.set(slug, data);
+			if (data) {
+				const normalized = {
+					...data,
+					seasons: sortSeasonsForDisplay(data.seasons || []),
+				};
+				showCache.set(slug, normalized);
+				return normalized;
+			}
 			return data;
 		})
 		.finally(() => showPending.delete(slug));

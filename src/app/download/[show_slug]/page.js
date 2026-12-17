@@ -16,7 +16,6 @@ import {
 import NavBar from "@/app/components/molecules/NavBar/NavBar";
 import BrowseSeasonContainer from "@/app/components/atoms/BrowseSeasonContainer/BrowseSeasonContainer";
 import BulkDownloadButton from "@/app/components/atoms/BulkDownloadButton/BulkDownloadButton";
-import axios from "axios";
 import { motion } from "framer-motion";
 import DownloadHelp from "@/app/components/molecules/DownloadHelp/DownloadHelp";
 import {

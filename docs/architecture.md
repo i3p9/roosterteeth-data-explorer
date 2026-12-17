@@ -1,7 +1,7 @@
 # RTArchive Architecture & Migration Plan (v2 — Locked)
 
-> **Purpose:** Living reference & handoff document for migrating `browse-rt` (`rtarchive.xyz`) off Next.js + MongoDB + Pinecone onto a fast, **$0/month Cloudflare Free-tier** architecture.
-> **Status:** Locked & starting Phase 1A (Read-Only Live Data Audit).
+> **Purpose:** Living reference & handoff document for migrating `browse-rt` (`rtarchive.xyz`) off Next.js + MongoDB + Pinecone + Supabase onto a fast, **$0/month Cloudflare Free-tier** architecture.
+> **Status:** Complete & Live (Phases 1, 2, and 3 Polish/Cleanup complete).
 > **Branch:** `cf-native-migration` (branched off `main` @ `1831278`).
 
 ---
@@ -238,22 +238,24 @@ CREATE VIRTUAL TABLE episodes_fts USING fts5(
 - [x] Run live replay-and-diff parity script (`verify-parity.mjs`) against `https://rtarchive.xyz` vs remote Cloudflare D1+R2 Worker: **14/14 PASS** (both cold & warm passes).
 - [x] Benchmark cold/warm latencies (D1 cold queries 3–6× faster than MongoDB Atlas: search 108ms vs 354ms, autocomplete 76ms vs 457ms, id lookup 85ms vs 514ms; warm cache hits 57–97ms, comments 72ms vs 269ms Postgres; switched `/random` channel pool to `getCachedMap`).
 - [x] Verify full production build (`vite build && check-prerender.mjs`: 423 show snapshots, 434 routes, 0 errors).
-- [ ] User deploys & monitors on Cloudflare before retiring MongoDB/Pinecone connections.
+- [x] User deploys & monitors on Cloudflare before retiring MongoDB/Pinecone connections.
 
-### Phase 2 — Frontend Migration Off Next.js (COMPLETE — VERIFIED LOCALLY & VIA REMOTE PREVIEW)
+### Phase 2 — Frontend Migration Off Next.js (COMPLETE & LIVE)
 - [x] Migrated React UI to Vite 8 + React 19 + React Router v7 (Cloudflare Static Assets via `wrangler.jsonc` + `src/worker.js`).
 - [x] Switched Home, Show, Season, Watch (episode + embedded top-15 related videos), Random, Download Show/Season, and on-demand Archived Comments to fetch `/data/v1/...` directly from `cdn.rtarchive.xyz` (**0 Worker API calls verified on all of those pages!**).
-- [x] Switched live comments (`UserCommentSection`) and archived comments (`CommentSection`) to load on demand (graceful 404 = no comments).
+- [x] Switched archived comments (`CommentSection`) to load on demand (graceful 404 = no comments).
 - [x] Added edge `HTMLRewriter` (`src/api/ogRewriter.js`) for OpenGraph metadata + CDN preload hints on `/show/*` and `/watch/*`.
 - [x] Removed Next.js, `vinext`, `@vinext/cloudflare`, `@vitejs/plugin-rsc`, `cf`, `mongodb`, `@pinecone-database/pinecone`, `@supabase/ssr`, `next-themes`, `patches/tr46@5.1.1.patch` (**-339 packages**), and **132 MB** of `public/shows/` + `public/shows_by_slug/` from Git.
-- [x] Verified: Vite build **1.3s** (0 DB calls), Worker bundle **116 KiB gzip** (down from 1,532 KiB), **96 static asset files** (down from 6,159), 6/6 unit tests passing, and full Playwright Chromium smoke test passing across all routes.
-- [ ] User updates Cloudflare Workers Builds deploy command (`pnpm build` + `pnpm exec wrangler deploy`), commits/merges PR, and verifies live `rtarchive.xyz`.
+- [x] User updated Cloudflare Workers Builds deploy command (`pnpm build` + `pnpm exec wrangler deploy`) and deployed live to `https://rtarchive.xyz`.
 
-### Phase 3 — Optional User/Security Cleanup (Low Priority)
-- [ ] Fix `verifyJWT` signature verification (Supabase JWKS).
-- [ ] Fix `/api/v1/new-comments` to take `user_id` from verified JWT `sub` (not request body).
-- [ ] Fix `/api/v1/like` (authenticated `POST`) and `/api/v1/liked-videos` (authenticated user only).
-- [ ] Decide on `search_history` and whether to keep or migrate `live_comments`/`liked_videos`.
+### Phase 3 — Read-Only Archive Polish, Whimsical Love Button & Full Cleanup (COMPLETE)
+- **Architectural decision:** Because RTArchive is a static read-only video archive with no new content being added, user accounts, Supabase Auth, login flows, and live site comments (`live_comments`) were intentionally retired instead of migrated. This eliminates all remaining external databases, removes `pg` + `nodejs_compat`, requires **zero Worker secrets**, and eliminates the old auth/comment security surface entirely.
+  - *Future idea (documented, not built yet):* Local-first custom playlists stored in browser IndexedDB (matching the existing zero-account Watch History architecture) with JSON export/import if users ever want playlists without accounts.
+- [x] Fixed show page season sorting (`sortSeasonsForDisplay`) so regular seasons appear latest-first (e.g. `Season 6` on `/show/f-kface`) and `Bonus Content` sits cleanly at the bottom of the selector instead of taking the default slot.
+- [x] Kept on-demand archived `roosterteeth.com` comments (`CommentSection` via R2); removed live user comments (`UserCommentSection`), login/account routes, Supabase client, and Postgres client (`pg`).
+- [x] Added whimsical anonymous `<LoveButton>` (Josh Comeau-inspired glossy SVG heart that fills over 5 clicks, bursts with particles, and resets) backed by a single D1 table `video_likes (video_id TEXT PRIMARY KEY, likes INTEGER)` via `GET`/`POST /api/v1/love` (`src/api/loveApi.js`, `Cache-Control: no-store`).
+- [x] Removed `nodejs_compat` from `wrangler.jsonc`, uninstalled `@supabase/supabase-js`, `pg`, `axios`, `lodash`, `clsx`, `react-infinite-scroll-component`, `eslint`, `@types/react` (**-106 more packages**), deleted all dead auth/UI components, obsolete migration export scripts, stale root docs, and `browser-audit/` (~250 MB).
+- [x] Verified: Vite build **<1s**, pure Web-standard Worker bundle **75 KiB gzip** (down from 1,532 KiB!), **0 runtime/build secrets**, **8/8 unit tests** passing, and full Playwright smoke test passing.
 
 ---
 

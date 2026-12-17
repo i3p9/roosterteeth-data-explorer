@@ -15,8 +15,16 @@ export default function ShowPageClientSide({
 	initialShowData,
 	initialEpisodes,
 }) {
-	const seasons = [...initialShowData.data].reverse();
-	const initialSeason = initialShowData.data[0];
+	// initialShowData.data has latest regular season first, bonus content last.
+	// Dropdown displays Season 1 -> latest, then Bonus Content at the bottom.
+	const isBonus = (s) =>
+		Boolean(s?.uuid?.startsWith("bonus-content-")) ||
+		s?.attributes?.number === 99;
+	const rawSeasons = initialShowData.data || [];
+	const regularAsc = rawSeasons.filter((s) => !isBonus(s)).reverse();
+	const bonusSeasons = rawSeasons.filter(isBonus);
+	const seasons = [...regularAsc, ...bonusSeasons];
+	const initialSeason = rawSeasons[0];
 	const [loading, setLoading] = useState(false);
 	const [seasonData, setSeasonData] = useState(initialEpisodes);
 	const [selectedSeason, setSelectedSeason] = useState(initialSeason);

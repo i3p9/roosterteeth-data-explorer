@@ -3,8 +3,11 @@
   "name": "roosterteeth-data-explorer",
   "main": "src/worker.js",
   "compatibility_date": "2026-11-15",
-  "compatibility_flags": ["nodejs_compat"],
   "preview_urls": false,
+  "build": {
+    "command": "pnpm run build",
+    "watch_dir": []
+  },
   "routes": [
     {
       "pattern": "rtarchive.xyz",
@@ -29,5 +32,20 @@
       "binding": "ARCHIVE_DATA",
       "bucket_name": "images"
     }
-  ]
+  ],
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "rtarchive-catalog",
+        "database_id": "f08040b7-2394-4fa1-ac66-9393aec2192a"
+      }
+    ],
+    "r2_buckets": [
+      {
+        "binding": "ARCHIVE_DATA",
+        "bucket_name": "images"
+      }
+    ]
+  }
 }

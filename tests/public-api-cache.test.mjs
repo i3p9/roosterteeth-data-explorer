@@ -38,7 +38,7 @@ test("credentials, mutations, private routes, and reloads bypass the shared cach
 		["episode", { headers: { Authorization: "Bearer private" } }],
 		["episode", { headers: { Origin: "https://dev.rtarchive.xyz" } }],
 		["episode", { method: "POST" }],
-		["like", {}], ["liked-videos", {}], ["new-comments", {}], ["random", {}],
+		["love", {}], ["random", {}],
 		["episode", { headers: { "Cache-Control": "no-cache" } }],
 	]) {
 		const f = fixture();

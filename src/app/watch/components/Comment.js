@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { LuMessageSquare } from "react-icons/lu";
 import { AiOutlineLike } from "react-icons/ai";
-import axios from "axios";
 import { formatDistance } from "date-fns";
 
 export function Comment({ comment, onLoadReplies, depth = 0 }) {
@@ -28,14 +27,16 @@ export function Comment({ comment, onLoadReplies, depth = 0 }) {
 			} else if (replies.length === 0) {
 				setIsLoadingReplies(true);
 				try {
-					const response = await axios.get(`/api/v1/threads`, {
-						params: {
-							parent_id: comment.comment_id,
-							video_id: comment.video_id,
-						},
+					const qs = new URLSearchParams({
+						parent_id: comment.comment_id,
+						video_id: comment.video_id || "",
 					});
-					if (response.data.replies) {
-						setReplies(response.data.replies);
+					const res = await fetch(`/api/v1/threads?${qs.toString()}`);
+					if (res.ok) {
+						const data = await res.json();
+						if (data.replies) {
+							setReplies(data.replies);
+						}
 					}
 				} catch (error) {
 					console.error("Failed to load replies:", error);

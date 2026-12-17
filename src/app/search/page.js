@@ -1,7 +1,4 @@
-"use client";
 import { useEffect, useState } from "react";
-import axios from "axios";
-import { config } from "../Constants";
 import SearchResultContainer from "../components/molecules/SearchResultContainer/SearchResultContainer";
 import DisplayTitleMessage from "../components/atoms/DisplayTitleMessage/DisplayTitleMessage";
 import NavBar from "../components/molecules/NavBar/NavBar";
@@ -10,8 +7,6 @@ import { channelsWithAllAsOption } from "@/data/utils/data";
 import { useNavigate } from "react-router";
 import SearchBarNew from "../components/molecules/SearchBarNew/SearchBarNew";
 import { motion } from "framer-motion";
-
-const BASE_API_URL = config.url.API_URL;
 
 const SearchPage = () => {
 	const navigate = useNavigate();
@@ -34,18 +29,18 @@ const SearchPage = () => {
 		setLoading(true);
 		const channelKey =
 			selectedChannel === "all-channels" ? "all" : selectedChannel;
-		let config = {
-			method: "GET",
-			url: `/api/v1/search?q=${sanitizeInput(
-				searchTerm
-			)}&channel_key=${channelKey}&limit=${limit}`,
-		};
-		axios
-			.request(config)
-			.then((response) => {
+		const url = `/api/v1/search?q=${encodeURIComponent(
+			sanitizeInput(searchTerm),
+		)}&channel_key=${encodeURIComponent(channelKey)}&limit=${limit}`;
+		fetch(url)
+			.then((res) => {
+				if (!res.ok) throw new Error(`Search failed (${res.status})`);
+				return res.json();
+			})
+			.then((data) => {
 				setLoading(false);
 				setNetworkError(false);
-				setSearchResult(response.data.documents);
+				setSearchResult(data.documents);
 			})
 			.catch((error) => {
 				console.error(error);
@@ -57,17 +52,14 @@ const SearchPage = () => {
 	const runAutocomplete = (searchTerm, limit) => {
 		if (!searchTerm.trim()) return;
 
-		let config = {
-			method: "GET",
-			url: `/api/v1/autocomplete?q=${sanitizeInput(
-				searchTerm
-			)}&limit=${limit}`,
-		};
+		const url = `/api/v1/autocomplete?q=${encodeURIComponent(
+			sanitizeInput(searchTerm),
+		)}&limit=${limit}`;
 
-		axios
-			.request(config)
-			.then((response) => {
-				setAutoCompleteData(response.data.documents);
+		fetch(url)
+			.then((res) => (res.ok ? res.json() : { documents: [] }))
+			.then((data) => {
+				setAutoCompleteData(data.documents || []);
 			})
 			.catch((error) => {
 				console.error(error);

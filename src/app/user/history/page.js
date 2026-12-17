@@ -4,7 +4,6 @@ import { getContinueWatchingData } from "@/app/utils/videoProgessUtils";
 import NavBar from "@/app/components/molecules/NavBar/NavBar";
 import { useState, useEffect } from "react";
 import ContWatchingEpisodeContainer from "./components/ContWatchingEpisodeContainer";
-import { get } from "lodash";
 import { useCallback } from "react";
 
 const WatchHistory = () => {

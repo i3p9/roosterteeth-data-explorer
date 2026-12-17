@@ -6,7 +6,6 @@ import PropTypes from "prop-types";
 import { AiOutlineMail } from "react-icons/ai";
 import { IoHomeOutline, IoSearch } from "react-icons/io5";
 import { IoDownloadOutline } from "react-icons/io5";
-import { MdOutlineAccountCircle } from "react-icons/md";
 import InsideGamingIcon from "../../icons/InsideGamingIcon";
 import ThemeToggle from "../../atoms/ThemeToggle/ThemeToggle";
 
@@ -62,12 +61,6 @@ const additionalMenu = [
 		short: "/i",
 		icon: <InsideGamingIcon />,
 	},
-	// {
-	// 	title: "Account",
-	// 	path: "/user/account",
-	// 	short: "/a",
-	// 	icon: <MdOutlineAccountCircle />,
-	// },
 ];
 
 const homeMenu = [
