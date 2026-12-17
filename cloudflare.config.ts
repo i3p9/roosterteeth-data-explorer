@@ -26,6 +26,14 @@ export default defineConfig(({ mode }) => {
       },
       env: {
         ASSETS: bindings.assets(),
+        DB: bindings.d1({
+          id: "f08040b7-2394-4fa1-ac66-9393aec2192a",
+          name: "rtarchive-catalog",
+        }),
+        ARCHIVE_DATA: bindings.r2({
+          name: "images",
+        }),
+        ARCHIVE_API_BACKEND: bindings.text("cloudflare"),
         DATABASE_CONNECTION_MODE: bindings.text("request"),
         // Keep the runtime values in sync with the browser build. Use an explicit
         // allowlist so unrelated NEXT_PUBLIC_ values cannot become bindings.

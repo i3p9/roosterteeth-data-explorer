@@ -23,18 +23,25 @@ export function Comment({ comment, onLoadReplies, depth = 0 }) {
 
 	const handleLoadReplies = async () => {
 		if (!showReplies && comment.child_comments_count > 0) {
-			setIsLoadingReplies(true);
-			try {
-				const response = await axios.get(`/api/v1/threads`, {
-					params: { parent_id: comment.comment_id },
-				});
-				if (response.data.replies) {
-					setReplies(response.data.replies);
+			if (Array.isArray(comment.replies)) {
+				setReplies(comment.replies);
+			} else if (replies.length === 0) {
+				setIsLoadingReplies(true);
+				try {
+					const response = await axios.get(`/api/v1/threads`, {
+						params: {
+							parent_id: comment.comment_id,
+							video_id: comment.video_id,
+						},
+					});
+					if (response.data.replies) {
+						setReplies(response.data.replies);
+					}
+				} catch (error) {
+					console.error("Failed to load replies:", error);
+				} finally {
+					setIsLoadingReplies(false);
 				}
-			} catch (error) {
-				console.error("Failed to load replies:", error);
-			} finally {
-				setIsLoadingReplies(false);
 			}
 		}
 		setShowReplies(!showReplies);

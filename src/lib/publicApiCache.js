@@ -1,4 +1,4 @@
-const archiveRead = /^\/api\/v1\/(?:episode(?:\/[^/]+)?|episodes|season|show|recommendation)$/;
+const archiveRead = /^\/api\/v1\/(?:episode(?:\/[^/]+)?|episodes|season|show|recommendation|comments|threads|search|autocomplete)$/;
 
 // Cache only anonymous archive reads. Account data, mutations, and error
 // responses always reach the application and never enter the shared cache.
