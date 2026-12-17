@@ -1,9 +1,6 @@
-"use client";
-import Link from "next/link";
+import { Link, useLocation } from "react-router";
 import { useLayoutEffect, useState } from "react";
-import Image from "next/image";
 import styles from "./NavBar.module.css";
-import { usePathname } from "next/navigation";
 import { IoMdArrowBack } from "react-icons/io";
 import PropTypes from "prop-types";
 import { AiOutlineMail } from "react-icons/ai";
@@ -33,13 +30,12 @@ const NavigationIcon = ({ isBack }) => {
 			aria-hidden='true'
 			onAnimationEnd={() => setMorph("")}
 		>
-			<Image
+			<img
 				src='/apple-icon.png'
 				alt=''
 				width={28}
 				height={28}
-				priority
-				unoptimized
+				fetchPriority='high'
 				className={`${styles.homeLogo} ${styles.cassette}`}
 			/>
 			<IoMdArrowBack size={28} className={styles.arrow} />
@@ -94,7 +90,7 @@ const HomeMenuComponent = ({ pathname }) => {
 						className='relative'
 						key={index}
 					>
-						<Link href={menu.path} aria-label={menu.title} className='flex items-center justify-center gap-1 w-8 h-8 md:w-auto md:px-2 rounded-md'>
+						<Link to={menu.path} aria-label={menu.title} className='flex items-center justify-center gap-1 w-8 h-8 md:w-auto md:px-2 rounded-md'>
 								<span className='text-xl md:hidden'>
 									{menu.icon}
 								</span>
@@ -124,7 +120,7 @@ const AdditionalMenuComponent = ({ pathname }) => {
 						className='relative'
 						key={index}
 					>
-						<Link href={menu.path} aria-label={menu.title} className='flex items-center justify-center gap-1 w-8 h-8 md:w-auto md:px-2 rounded-md'>
+						<Link to={menu.path} aria-label={menu.title} className='flex items-center justify-center gap-1 w-8 h-8 md:w-auto md:px-2 rounded-md'>
 								<span className='text-xl md:hidden'>
 									{menu.icon}
 								</span>
@@ -149,13 +145,13 @@ const NavBar = ({
 	renderHome = false,
 	hideBorder = false,
 }) => {
-	const pathname = usePathname();
+	const { pathname } = useLocation();
 	return (
 		<div className='w-full'>
 			<nav className={`flex items-center gap-2 font-semibold stretch-125 text-xl text-color-primary p-2 border-b-2 ${hideBorder ? "border-transparent" : "border-color-primary"} h-[76px] md:h-16 relative`}>
 				{previousLink ? (
 					<Link
-						href={previousLink}
+						to={previousLink}
 						aria-label='Back'
 						className='flex items-center justify-center w-8 h-11 shrink-0 rounded-md text-color-primary'
 					>

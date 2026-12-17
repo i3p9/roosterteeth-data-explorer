@@ -1,7 +1,6 @@
-"use client";
 import React, { useEffect } from "react";
 import NavBar from "../../components/molecules/NavBar/NavBar";
-import { useParams, useSearchParams } from "next/navigation";
+import { useParams, useSearchParams } from "react-router";
 import SeasonSideBar from "@/app/components/molecules/SeasonSidebar/SeasonSidebar";
 import "./watch.css";
 import UnavailableEpisode from "@/app/components/molecules/UnavailableEpisode/UnavailableEpisode";
@@ -13,12 +12,12 @@ import { useEpisodePlayer } from "../hooks/useEpisodePlayer";
 
 const WatchEpisodePage = () => {
 	const params = useParams();
-	const searchParams = useSearchParams();
+	const [searchParams] = useSearchParams();
 	const episodeSlug = params.id;
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
-	}, []);
+	}, [episodeSlug]);
 
 	const initialEpisodeData = (() => {
 		try {
@@ -37,6 +36,8 @@ const WatchEpisodePage = () => {
 		isOnNewSite,
 		wasArchived,
 		episode,
+		relatedVideos,
+		relatedLoading,
 		nextEpisodes,
 		nextEpisodesLoading,
 		downloadData,
@@ -103,7 +104,8 @@ const WatchEpisodePage = () => {
 					/>
 					{episode && (
 						<RelatedVideos
-							uuid={episode?.uuid}
+							relatedVideos={relatedVideos}
+							loading={relatedLoading}
 							setNowPlayingEpisodeSlug={setNowPlayingEpisodeSlug}
 						/>
 					)}

@@ -1,10 +1,8 @@
-"use client";
 import React, { useEffect, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, Link } from "react-router";
 import NavBar from "../../../components/molecules/NavBar/NavBar";
 import VideoPlayer from "../../../components/molecules/VideoPlayer/VideoJS";
 import { formatSecondToRunTime } from "@/data/utils/utils";
-import Link from "next/link";
 import SidebarEpisodeCard from "../../components/SidebarEpisodeCard";
 import MobileSidebar from "../../components/MobileSidebar";
 import ShowSection from "../../components/ShowSection";
@@ -70,7 +68,7 @@ const EpisodePage = () => {
 							Episode Not Found
 						</h1>
 						<Link
-							href='/inside-gaming'
+							to='/inside-gaming'
 							className='text-blue-600 hover:text-blue-800'
 						>
 							← Back to Inside Gaming
@@ -102,7 +100,7 @@ const EpisodePage = () => {
 						<div className='flex gap-0 lg:gap-2 flex-col lg:flex-row mb-0 lg:mb-4'>
 							<p className='font-medium text-md text-color-secondary hover:underline '>
 								<Link
-									href={`/inside-gaming/show/${currentShow.show_slug}`}
+									to={`/inside-gaming/show/${currentShow.show_slug}`}
 								>
 									{getProperShowName(currentShow.show_slug)} • Episode{" "}
 									{currentEpisode.episode}

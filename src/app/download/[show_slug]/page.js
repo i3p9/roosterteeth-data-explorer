@@ -1,7 +1,9 @@
-"use client";
-import { useParams } from "next/navigation";
+import { useParams } from "react-router";
 import { useState, useEffect } from "react";
-import { config } from "@/app/Constants";
+import {
+	fetchShowBundle,
+	fetchShowEpisodesFull,
+} from "@/lib/archiveCdn";
 import {
 	bytesToReadableSize,
 	copyToClipboard,
@@ -25,8 +27,6 @@ import {
 import { darkShows } from "@/data/utils/data";
 import UnavailableHelp from "@/app/components/molecules/UnavailableHelp/UnavailableHelp";
 
-const baseUrl = config.url.BASE_URL;
-
 function ShowPage() {
 	const params = useParams();
 
@@ -42,51 +42,32 @@ function ShowPage() {
 		const fetchSeasonData = async () => {
 			try {
 				setLoading(true);
-				const response = await fetch(
-					`${baseUrl}/shows/${showUuid}/seasons_data_${showUuid}.json`
-				);
-				const data = await response.json();
-				setShowData(data);
+				const bundle = await fetchShowBundle(showSlug);
+				setShowData({ data: bundle?.seasons || [] });
 				setLoading(false);
 			} catch (error) {
 				console.error("Error loading season data:", error);
+				setLoading(false);
 			}
 		};
 
-		// const fetchShowInfo = async () => {
-		//     try {
-		//         const response = await getShowInfo(showUuid)
-		//         setShowInfo(response)
-		//     } catch (error) {
-		//         console.error('Error loading show info:', error);
-		//     } finally {
-		//         console.log('all done');
-		//     }
-		// }
-
 		const getAllEpisodesByShow = async () => {
 			try {
-				// const allEpisodeData = await getAllEpisodesByShowId(showUuid)
-				const response = await axios.get("/api/v1/episodes", {
-					params: { show_id: showUuid },
-				});
-				if (response) {
-					setAllEpisodes(response.data.documents);
-				}
+				const docs = await fetchShowEpisodesFull(showUuid);
+				setAllEpisodes(docs);
 			} catch (error) {
 				console.error("Error loading all episodes data", error);
 			}
 		};
 
-		if (showUuid) {
+		if (showUuid && showSlug) {
 			fetchSeasonData();
-			// fetchShowInfo();
 			getAllEpisodesByShow();
 			if (darkShows.includes(showUuid)) {
 				setIsUnavailable(true);
 			}
 		}
-	}, [showUuid]);
+	}, [showUuid, showSlug]);
 
 	useEffect(() => {
 		const fetchShowIdAndInfo = async () => {

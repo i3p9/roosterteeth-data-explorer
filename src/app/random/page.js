@@ -1,16 +1,12 @@
-"use client";
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import NavBar from "../components/molecules/NavBar/NavBar";
-import { getRandomEpisodes } from "@/data/utils/api";
+import { pickRandomEpisodesForChannel } from "@/lib/archiveCdn";
 import { channels } from "@/data/utils/data";
 import ChannelSelector from "../components/atoms/ChannelSelector/ChannelSelector";
 import Popup from "reactjs-popup";
-import Link from "next/link";
-import dynamic from "next/dynamic";
-import axios from "axios";
-const Wheel = dynamic(
-	() => import("react-custom-roulette").then((mod) => mod.Wheel),
-	{ ssr: false }
+import { Link } from "react-router";
+const Wheel = lazy(() =>
+	import("react-custom-roulette").then((mod) => ({ default: mod.Wheel })),
 );
 
 const WheelSkeleton = () => {
@@ -31,7 +27,8 @@ const SpinResult = (props) => {
 		props;
 	const thumbnailUrl = `https://cdn.rtarchive.xyz/thumbs_medium/${data?.uuid}.jpg`;
 	const watchUrl = `/watch/${
-		data?.type === "episode" ? `${data?.id}` : `${data?.id}-bonus`
+		data?.attributes?.slug ||
+		(data?.type === "episode" ? `${data?.id}` : `${data?.id}-bonus`)
 	}`;
 
 	return (
@@ -42,7 +39,7 @@ const SpinResult = (props) => {
 					{data.attributes.title}
 				</p>
 				<Link
-					href={watchUrl}
+					to={watchUrl}
 					className='font-black border-2 border-color-primary p-2 px-8 text-color-primary bg-color-primary'
 				>
 					WATCH NOW
@@ -81,9 +78,11 @@ const RandomPage = () => {
 
 	const getRandomEpisodeData = async () => {
 		setLoading(true);
-		// const result = await axios.get('/api/random', { params: { channel_id: selectedChannel.uuid } })
-		const result = await getRandomEpisodes(selectedChannel.uuid);
-		setEpisodes(result.data.documents);
+		const picked = await pickRandomEpisodesForChannel(
+			selectedChannel.uuid,
+			10,
+		);
+		setEpisodes(picked);
 		setLoading(false);
 	};
 
@@ -141,15 +140,17 @@ const RandomPage = () => {
 				) : (
 					<>
 						<div className='ml-6'>
-							<Wheel
-								mustStartSpinning={mustSpin}
-								prizeNumber={prizeNumber}
-								data={wheelData}
-								onStopSpinning={() => {
-									setMustSpin(false);
-									setOpenResultPopup(true);
-								}}
-							/>
+							<Suspense fallback={<WheelSkeleton />}>
+								<Wheel
+									mustStartSpinning={mustSpin}
+									prizeNumber={prizeNumber}
+									data={wheelData}
+									onStopSpinning={() => {
+										setMustSpin(false);
+										setOpenResultPopup(true);
+									}}
+								/>
+							</Suspense>
 						</div>
 						<div className='grid place-items-center'>
 							<div className='mb-2'>

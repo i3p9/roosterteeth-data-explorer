@@ -1,40 +1,40 @@
-import { defineConfig, loadEnv } from "vite";
-import vinext from "vinext";
-import { cloudflare } from "@cloudflare/vite-plugin";
-import { staticAssetsAdapter } from "@vinext/cloudflare/cache/static-assets-adapter";
-import { createHash } from "node:crypto";
-import { patchCssModules } from "vite-css-modules";
+import { defineConfig, transformWithOxc } from "vite";
+import react from "@vitejs/plugin-react";
 import path from "node:path";
-import { validateBuildEnv } from "./scripts/build-env.mjs";
 
-export default defineConfig(({ command, mode }) => {
-  if (command === "build") {
-    validateBuildEnv(loadEnv(mode, import.meta.dirname, ""));
-  }
+function jsxInJsPlugin() {
+	return {
+		name: "jsx-in-js",
+		enforce: "pre",
+		async transform(code, id) {
+			if (!id.includes("/src/") || !id.endsWith(".js")) return null;
+			return transformWithOxc(code, id, {
+				lang: "jsx",
+				jsx: { runtime: "automatic" },
+			});
+		},
+	};
+}
 
-  return {
-    // Keep MongoDB's CommonJS dependencies in the Worker dependency optimizer.
-    optimizeDeps: { include: ["mongodb"] },
-    plugins: [
-      patchCssModules({ exportMode: "default" }),
-      vinext({
-        cache: { cdn: staticAssetsAdapter() },
-        prerender: { routes: "*" },
-      }),
-      cloudflare({
-        viteEnvironment: {
-          name: "rsc",
-          childEnvironments: ["ssr"],
-        },
-      }),
-    ],
-    css: {
-      modules: {
-        generateScopedName(name: string, filename: string) {
-          const relativePath = path.relative(import.meta.dirname, filename.replace(/\?.*$/, "")).replaceAll("\\", "/");
-          return `_${name}_${createHash("sha256").update(relativePath).digest("hex").slice(0, 7)}`;
-        },
-      },
-    },
-  };
+export default defineConfig({
+	envPrefix: ["VITE_", "NEXT_PUBLIC_"],
+	plugins: [jsxInJsPlugin(), react()],
+	resolve: {
+		alias: {
+			"@": path.resolve(import.meta.dirname, "src"),
+		},
+	},
+	build: {
+		outDir: "dist/client",
+		emptyOutDir: true,
+	},
+	server: {
+		port: 3000,
+		proxy: {
+			"/api": {
+				target: "http://127.0.0.1:8787",
+				changeOrigin: true,
+			},
+		},
+	},
 });

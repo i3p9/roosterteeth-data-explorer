@@ -6,7 +6,7 @@ import {
 } from "@/data/utils/utils";
 import Popup from "reactjs-popup";
 import "reactjs-popup/dist/index.css";
-import Link from "next/link";
+import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { channels } from "@/data/utils/data";
 import { GoLinkExternal } from "react-icons/go";
@@ -57,12 +57,7 @@ const SearchEpisodeContainer = ({ episode, toaster }) => {
 			{/* Mobile */}
 			<div className='block md:hidden mb-2'>
 				<div>
-					<Link
-						href={{
-							pathname: `/watch/${episodeSlug}`,
-							query: { data: JSON.stringify(episode) },
-						}}
-					>
+					<Link to={`/watch/${episodeSlug}`}>
 						<div className='flex flex-col'>
 							<div className='relative overflow-hidden rounded-lg object-cover-w-full mb-1'>
 								<img
@@ -104,12 +99,7 @@ const SearchEpisodeContainer = ({ episode, toaster }) => {
 			{/* Web */}
 			<div className='hidden md:block'>
 				<div className='grid md:grid-cols-3 items-start max-w-6xl mx-auto px-4 gap-2 lg:gap-4 m-4'>
-					<Link
-						href={{
-							pathname: `/watch/${episodeSlug}`,
-							query: { data: JSON.stringify(episode) },
-						}}
-					>
+					<Link to={`/watch/${episodeSlug}`}>
 						<div className='flex items-start gap-4 col-span-1'>
 							<div className='relative overflow-hidden rounded-lg object-cover-w-full mb-1'>
 								<img
@@ -129,12 +119,7 @@ const SearchEpisodeContainer = ({ episode, toaster }) => {
 					</Link>
 
 					<div className='grid gap-1 lg:gap-2 col-span-2'>
-						<Link
-							href={{
-								pathname: `/watch/${episodeSlug}`,
-								query: { data: JSON.stringify(episode) },
-							}}
-						>
+						<Link to={`/watch/${episodeSlug}`}>
 							<h3
 								className='font-bold text-xl text-color-primary sm:text-xl leading-none'
 								style={{ display: "flex", alignItems: "center" }}
@@ -204,25 +189,27 @@ const SearchEpisodeContainer = ({ episode, toaster }) => {
 						<div className='flex gap-4'>
 							<p className='text-xs font-medium text-color-faded'>
 								RT Link:{" "}
-								<Link
+								<a
 									className='text-xs font-medium link-color-primary'
 									target='_blank'
+									rel='noreferrer'
 									href={`https://roosterteeth.com/watch/${episode?.attributes.slug}`}
 								>
 									<GoLinkExternal style={{ display: "inline" }} />
-								</Link>
+								</a>
 							</p>
 							<p className='text-xs font-medium text-color-faded'>
 								Archive Link:{" "}
 								{episode?.archive ? (
 									<>
-										<Link
+										<a
 											className='text-xs font-medium link-color-primary'
 											target='_blank'
+											rel='noreferrer'
 											href={`https://archive.org/details/roosterteeth-${episode?.id}`}
 										>
 											<GoLinkExternal style={{ display: "inline" }} />
-										</Link>
+										</a>
 									</>
 								) : (
 									<span className='text-blue-200 dark:text-blue-900'>

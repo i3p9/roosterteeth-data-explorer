@@ -7,14 +7,14 @@ import DisplayTitleMessage from "../components/atoms/DisplayTitleMessage/Display
 import NavBar from "../components/molecules/NavBar/NavBar";
 import { sanitizeInput } from "@/data/utils/utils";
 import { channelsWithAllAsOption } from "@/data/utils/data";
-import { useRouter } from "next/navigation";
+import { useNavigate } from "react-router";
 import SearchBarNew from "../components/molecules/SearchBarNew/SearchBarNew";
 import { motion } from "framer-motion";
 
 const BASE_API_URL = config.url.API_URL;
 
 const SearchPage = () => {
-	const router = useRouter();
+	const navigate = useNavigate();
 
 	const [loading, setLoading] = useState(false);
 	const [networkError, setNetworkError] = useState(false);
@@ -26,7 +26,7 @@ const SearchPage = () => {
 	const [autoCompleteData, setAutoCompleteData] = useState([]);
 
 	const runSearch = (selectedChannel, searchTerm, limit) => {
-		router.push(
+		navigate(
 			`/search?q=${encodeURIComponent(
 				searchTerm
 			)}&filter=${encodeURIComponent(selectedChannel)}`

@@ -7,7 +7,7 @@ import {
 import { React, useEffect, useState } from "react";
 import { FaRegCopy, FaLink } from "react-icons/fa";
 import toast from "react-hot-toast";
-import Link from "next/link";
+import { Link } from "react-router";
 import {
 	ArchivedPercentageBadge,
 	FirstBadgeBig,
@@ -48,7 +48,7 @@ const BrowseSeasonContainer = (props) => {
 				<div className='bg-color-primary p-2 rounded flex flex-col items-start mb-4'>
 					<div className='w-full flex justify-between'>
 						<Link
-							href={`/download/${showSlug}/season/${season?.attributes.slug}`}
+							to={`/download/${showSlug}/season/${season?.attributes.slug}`}
 						>
 							<span className='font-bold text-xl text-color-primary hover:underline decoration-1 underline-offset-4'>
 								Season: {season?.attributes.number} -{" "}

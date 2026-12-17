@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { emails, emailProviders } from "./utils";
 
 const EmailShortcut = ({ email }) => {

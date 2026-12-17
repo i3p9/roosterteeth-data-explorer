@@ -131,13 +131,31 @@ const UserCommentSection = ({ videoId }) => {
 		[videoId]
 	);
 
+	const [hasLoaded, setHasLoaded] = useState(false);
+
 	useEffect(() => {
-		if (!currentUser) {
-			fetchCurrentUser();
-		}
-		fetchComments(1);
-		//eslint-disable-next-line
+		setIsCommentsOpen(false);
+		setComments([]);
+		setHasLoaded(false);
+		setCommentMeta({
+			total_comments: 0,
+			total_pages: 0,
+			current_page: 1,
+			per_page: 10,
+		});
 	}, [videoId]);
+
+	const handleToggleComments = () => {
+		const nextOpen = !isCommentsOpen;
+		setIsCommentsOpen(nextOpen);
+		if (nextOpen && !hasLoaded && videoId) {
+			if (!currentUser) {
+				fetchCurrentUser();
+			}
+			setHasLoaded(true);
+			fetchComments(1);
+		}
+	};
 
 	const handleSubmitComment = async (e) => {
 		e.preventDefault();
@@ -192,17 +210,18 @@ const UserCommentSection = ({ videoId }) => {
 		<div className='mt-4 text-color-primary'>
 			<button
 				className='bg-color-primary rounded-lg p-4 text-left w-full flex items-center justify-between'
-				onClick={() => setIsCommentsOpen((prev) => !prev)}
+				onClick={handleToggleComments}
 			>
 				<div className='flex flex-col flex-grow'>
 					<h2 className='text-base font-semibold'>
 						{isCommentsOpen ? "Comments" : "rt-archive comments"}
 					</h2>
 					<p className='text-sm text-color-secondary'>
-						{!commentsLoading
-							? commentMeta.total_comments
-							: "loading"}{" "}
-						comments
+						{!hasLoaded
+							? "Click to view or post comments"
+							: !commentsLoading
+							? `${commentMeta.total_comments} comments`
+							: "loading comments"}
 					</p>
 				</div>
 				<IoChevronDown

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rooster Teeth Archive</title>
+    <meta name="description" content="Archive / Download Funhaus / Rooster Teeth content" />
+    <meta property="og:title" content="Rooster Teeth Archive" />
+    <meta property="og:description" content="Archive / Download Funhaus / Rooster Teeth content" />
+    <meta property="og:image" content="https://rtarchive.xyz/opengraph-image.png" />
+    <meta property="og:url" content="https://rtarchive.xyz/" />
+    <meta property="og:site_name" content="rtarchive" />
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-icon.png" />
+    <link rel="preconnect" href="https://cdn.rtarchive.xyz" crossorigin />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var isDark = saved ? saved === "dark" : true;
+          document.documentElement.classList.toggle("dark", isDark);
+        } catch (e) {}
+      })();
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-RBMWJ5WGSM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag("js", new Date());
+      gtag("config", "G-RBMWJ5WGSM");
+    </script>
+  </head>
+  <body class="bg-stone-100 dark:bg-neutral-900">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

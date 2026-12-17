@@ -106,80 +106,44 @@ export function truncateDescription(description) {
 	return `${truncatedDescription}...`;
 }
 
-import { config } from "@/app/Constants";
-const baseUrl = config.url.BASE_URL;
+import {
+	fetchSeasonFull,
+	fetchShowEpisodesFull,
+} from "@/lib/archiveCdn";
 
 export const getArchivedLinksByShowId = async (showId) => {
 	try {
-		const response = await fetch(
-			`${baseUrl}/shows/${showId}/seasons_data_${showId}.json`,
-		);
-		const showData = await response.json();
-		const allSeasons = showData.data.map((season) => season.uuid);
-		let allEpisodeLinks = [];
-		for (const seasonId of allSeasons) {
-			const seasonResponse = await fetch(
-				`${baseUrl}/shows/${showId}/seasons/${seasonId}.json`,
-			);
-			const episodeData = await seasonResponse.json();
-			const seasonEpisodeData = episodeData.data.map((episode) => {
-				if (episode?.archive) {
-					return `https://archive.org/details/${episode?.archive.id}`;
-				}
-			});
-			allEpisodeLinks = allEpisodeLinks.concat(seasonEpisodeData);
-		}
-		return allEpisodeLinks;
-	} catch (error) {
-		console.error("Error loading season data:", error);
-		return [];
-	}
-};
-
-export const getAllEpisodesByShowId = async (showId) => {
-	try {
-		const response = await fetch(
-			`${baseUrl}/shows/${showId}/seasons_data_${showId}.json`,
-		);
-		const showData = await response.json();
-		const allSeasons = showData.data.map((season) => season.uuid);
-		let allEpisodes = [];
-		for (const seasonId of allSeasons) {
-			const seasonResponse = await fetch(
-				`${baseUrl}/shows/${showId}/seasons/${seasonId}.json`,
-			);
-			const episodeData = await seasonResponse.json();
-			const seasonEpisodeData = episodeData.data.map((episode) => {
-				return episode;
-			});
-			allEpisodes = allEpisodes.concat(seasonEpisodeData);
-		}
-		return allEpisodes;
+		const episodes = await fetchShowEpisodesFull(showId);
+		return episodes
+			.filter((ep) => ep?.archive?.id)
+			.map((ep) => `https://archive.org/details/${ep.archive.id}`);
 	} catch (error) {
 		console.error("Error loading show data:", error);
 		return [];
 	}
 };
 
-export const getArchivedLinksBySeasonId = async (
-	showId,
-	seasonId,
-) => {
+export const getAllEpisodesByShowId = async (showId) => {
 	try {
-		let allEpisodeLinks = [];
-		const seasonResponse = await fetch(
-			`${baseUrl}/shows/${showId}/seasons/${seasonId}.json`,
-		);
-		const episodeData = await seasonResponse.json();
-		const seasonEpisodeData = episodeData.data.map((episode) => {
+		return await fetchShowEpisodesFull(showId);
+	} catch (error) {
+		console.error("Error loading show data:", error);
+		return [];
+	}
+};
+
+export const getArchivedLinksBySeasonId = async (_showId, seasonId) => {
+	try {
+		const episodes = await fetchSeasonFull(seasonId);
+		return episodes.map((episode) => {
+			if (episode?.archive?.id) {
+				return `https://archive.org/details/${episode.archive.id}`;
+			}
 			if (episode.type === "episode") {
 				return `https://archive.org/details/roosterteeth-${episode.id}`;
-			} else {
-				return `https://archive.org/details/roosterteeth-${episode.id}-bonus`;
 			}
+			return `https://archive.org/details/roosterteeth-${episode.id}-bonus`;
 		});
-		allEpisodeLinks = allEpisodeLinks.concat(seasonEpisodeData);
-		return allEpisodeLinks;
 	} catch (error) {
 		console.error("Error loading season data:", error);
 		return [];
@@ -239,34 +203,29 @@ export function percentage(partialValue, totalValue) {
 }
 
 export const getArchivedPercentageAndDataBySeasonId = async (
-	showId,
+	_showId,
 	seasonId,
 ) => {
 	try {
 		let archivedCount = 0;
-		let allEpisodesBySeason = [];
 		let totalSizeInByte = 0;
-		const seasonResponse = await fetch(
-			`${baseUrl}/shows/${showId}/seasons/${seasonId}.json`,
-		);
-		const episodeData = await seasonResponse.json();
-		episodeData.data.forEach((episode) => {
-			allEpisodesBySeason.push(episode);
+		const allEpisodesBySeason = await fetchSeasonFull(seasonId);
+		allEpisodesBySeason.forEach((episode) => {
 			if (episode?.archive?.files && episode?.archive?.id) {
 				archivedCount++;
-				for (const file of episode?.archive?.files) {
-					totalSizeInByte = totalSizeInByte + Number(file.filesize);
+				for (const file of episode.archive.files) {
+					totalSizeInByte += Number(file.filesize);
 				}
 			}
 		});
-		const percentageResult = percentage(
-			archivedCount,
-			episodeData.data.length,
-		);
+		const percentageResult =
+			allEpisodesBySeason.length > 0
+				? percentage(archivedCount, allEpisodesBySeason.length)
+				: 0;
 		return { percentageResult, allEpisodesBySeason, totalSizeInByte };
 	} catch (error) {
 		console.error("Error loading season data:", error);
-		return 0;
+		return { percentageResult: 0, allEpisodesBySeason: [], totalSizeInByte: 0 };
 	}
 };
 

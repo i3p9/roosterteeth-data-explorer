@@ -4,7 +4,7 @@ import {
 	copyToClipboard,
 	getArchivedLinksByShowId,
 } from "@/data/utils/utils";
-import Link from "next/link";
+import { Link } from "react-router";
 import PropTypes from "prop-types";
 import { VscCloudDownload } from "react-icons/vsc";
 import toast from "react-hot-toast";
@@ -66,9 +66,8 @@ const FilteredShowListBulk = ({ showListData }) => {
 								className='text-color-primary font-medium p-0.5'
 							>
 								<Link
-									href={hideDownload ? '' : `/download/${show?.attributes.slug}`}
+									to={hideDownload ? '#' : `/download/${show?.attributes.slug}`}
 									className={`${!hideDownload ? 'hover:underline decoration-1 underline-offset-1' : 'cursor-not-allowed'} mr-1`}
-									
 								>
 									{show?.attributes?.title}
 								</Link>

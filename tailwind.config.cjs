@@ -3,9 +3,8 @@ module.exports = {
 	mode: "jit",
 	darkMode: 'class',
 	content: [
-		"./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-		"./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-		"./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+		"./index.html",
+		"./src/**/*.{js,jsx,ts,tsx,mdx}",
 	],
 	theme: {
 		extend: {

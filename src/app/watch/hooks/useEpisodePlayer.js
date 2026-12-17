@@ -1,6 +1,12 @@
 import { useState, useRef, useEffect, useCallback } from "react";
-import axios from "axios";
 import { firstSeriesInNewSite } from "@/data/utils/data";
+import {
+	fetchEpisodeBundleBySlug,
+	fetchEpisodeByLegacyId,
+	fetchSeasonSlim,
+} from "@/lib/archiveCdn";
+
+const LEGACY_ID_RE = /^(?:roosterteeth-)?\d+(?:-bonus)?$/;
 
 export const useEpisodePlayer = (episodeSlug, initialEpisodeData) => {
 	const [nowPlayingEpisodeSlug, setNowPlayingEpisodeSlug] =
@@ -9,93 +15,107 @@ export const useEpisodePlayer = (episodeSlug, initialEpisodeData) => {
 	const [isOnNewSite, setIsOnNewSite] = useState(false);
 	const [wasArchived, setWasArchived] = useState(true);
 	const [episode, setEpisode] = useState(initialEpisodeData);
+	const [relatedVideos, setRelatedVideos] = useState([]);
+	const [relatedLoading, setRelatedLoading] = useState(true);
 	const [nextEpisodes, setNextEpisodes] = useState();
-	const [nextEpisodesLoading, setNextEpisodesLoading] =
-		useState(false);
+	const [nextEpisodesLoading, setNextEpisodesLoading] = useState(false);
 	const [downloadData, setDownloadData] = useState({});
 	const previousSeasonIdRef = useRef(null);
 	const autoPlayNextSlugRef = useRef(null);
 
-	const getEpisodeData = async () => {
-		if (initialEpisodeData && nowPlayingEpisodeSlug === episodeSlug) {
-			setDownloadData({
-				...(initialEpisodeData.archive || {}),
-				uuid: initialEpisodeData.uuid,
-				slug: initialEpisodeData.attributes.slug,
-			});
-			return;
-		}
-
-		try {
-			const response = await axios.get(`/api/v1/episode`, {
-				params: { slug: nowPlayingEpisodeSlug },
-			});
-			if (response.data.documents) {
-				setEpisode(response.data.documents[0]);
-				setDownloadData({
-					...(response.data.documents[0].archive || {}),
-					uuid: response.data.documents[0].uuid,
-					slug: response.data.documents[0].attributes.slug,
-				});
-			}
-		} catch (error) {
-			console.error(error);
-		}
-	};
-
-	const getNextEpisodesData = async () => {
-		const currentSeasonId = episode?.attributes.season_id;
-
-		if (previousSeasonIdRef.current === currentSeasonId) {
-			return;
-		}
-
-		setNextEpisodesLoading(true);
-		try {
-			const response = await axios.get(`/api/v1/season`, {
-				params: { uuid: currentSeasonId },
-			});
-			if (response.data.documents) {
-				setNextEpisodes(response.data.documents);
-				previousSeasonIdRef.current = currentSeasonId;
-			}
-		} catch (error) {
-			console.error(error);
-		} finally {
-			setNextEpisodesLoading(false);
-		}
-	};
+	useEffect(() => {
+		setNowPlayingEpisodeSlug(episodeSlug);
+	}, [episodeSlug]);
 
 	useEffect(() => {
-		getEpisodeData();
-		//eslint-disable-next-line
+		if (!nowPlayingEpisodeSlug) return;
+		let cancelled = false;
+
+		const loadEpisode = async () => {
+			setRelatedLoading(true);
+			try {
+				const isLegacyId = LEGACY_ID_RE.test(nowPlayingEpisodeSlug);
+				const bundle = isLegacyId
+					? await fetchEpisodeByLegacyId(nowPlayingEpisodeSlug)
+					: await fetchEpisodeBundleBySlug(nowPlayingEpisodeSlug);
+
+				if (cancelled) return;
+				const doc = bundle?.document;
+				if (doc) {
+					setEpisode(doc);
+					setRelatedVideos(bundle.related || []);
+					setDownloadData({
+						...(doc.archive || {}),
+						uuid: doc.uuid,
+						slug: doc.attributes.slug,
+					});
+					// Canonicalize legacy numeric URLs to the episode slug
+					if (isLegacyId && doc.attributes?.slug) {
+						window.history.replaceState(
+							null,
+							"",
+							`/watch/${doc.attributes.slug}`,
+						);
+						setNowPlayingEpisodeSlug(doc.attributes.slug);
+					}
+				}
+			} catch (error) {
+				console.error("Failed to load episode:", error);
+			} finally {
+				if (!cancelled) setRelatedLoading(false);
+			}
+		};
+
+		loadEpisode();
+		return () => {
+			cancelled = true;
+		};
 	}, [nowPlayingEpisodeSlug]);
 
 	useEffect(() => {
-		if (episode) {
-			getNextEpisodesData();
-			document.title = `${episode?.attributes.title} / rt-archive`;
-			if (
-				firstSeriesInNewSite.includes(episode?.attributes.show_slug)
-			) {
-				setIsOnNewSite(true);
-			} else {
-				setIsOnNewSite(false);
-			}
-			if (episode?.archive?.status === "dark") {
-				setIsUnavailable(true);
-			} else {
-				setIsUnavailable(false);
-			}
-			if (!episode?.archive?.id) {
-				setWasArchived(false);
-				setIsUnavailable(true);
-			} else {
-				setWasArchived(true);
+		if (!episode) return;
+		let cancelled = false;
+
+		document.title = `${episode.attributes.title} / rt-archive`;
+		setIsOnNewSite(
+			firstSeriesInNewSite.includes(episode.attributes.show_slug),
+		);
+
+		if (episode.archive?.status === "dark") {
+			setIsUnavailable(true);
+		} else {
+			setIsUnavailable(false);
+		}
+
+		if (!episode.archive?.id) {
+			setWasArchived(false);
+			setIsUnavailable(true);
+		} else {
+			setWasArchived(true);
+			if (episode.archive?.status !== "dark") {
 				setIsUnavailable(false);
 			}
 		}
-		//eslint-disable-next-line
+
+		const currentSeasonId = episode.attributes.season_id;
+		if (currentSeasonId && previousSeasonIdRef.current !== currentSeasonId) {
+			setNextEpisodesLoading(true);
+			fetchSeasonSlim(currentSeasonId)
+				.then((docs) => {
+					if (!cancelled) {
+						setNextEpisodes(docs);
+						previousSeasonIdRef.current = currentSeasonId;
+					}
+				})
+				.catch((error) => console.error("Failed to load season:", error))
+				.finally(() => {
+					if (!cancelled) setNextEpisodesLoading(false);
+				});
+		}
+
+		return () => {
+			cancelled = true;
+		};
 	}, [episode]);
 
 	useEffect(() => {
@@ -103,17 +123,15 @@ export const useEpisodePlayer = (episodeSlug, initialEpisodeData) => {
 			const currentIndex = nextEpisodes.findIndex(
 				(ep) => ep.attributes.slug === nowPlayingEpisodeSlug,
 			);
-
 			const nextEpisode = nextEpisodes[currentIndex + 1];
-			if (nextEpisode) {
-				autoPlayNextSlugRef.current = nextEpisode.attributes.slug;
-			}
+			autoPlayNextSlugRef.current = nextEpisode?.attributes?.slug || null;
 		}
 	}, [nextEpisodes, nowPlayingEpisodeSlug]);
 
 	const handleVideoEnd = useCallback(() => {
 		const nextSlug = autoPlayNextSlugRef.current;
 		if (nextSlug) {
+			window.history.replaceState(null, "", `/watch/${nextSlug}`);
 			setNowPlayingEpisodeSlug(nextSlug);
 		} else {
 			console.warn("autoPlayNextSlug is undefined");
@@ -127,6 +145,8 @@ export const useEpisodePlayer = (episodeSlug, initialEpisodeData) => {
 		isOnNewSite,
 		wasArchived,
 		episode,
+		relatedVideos,
+		relatedLoading,
 		nextEpisodes,
 		nextEpisodesLoading,
 		downloadData,

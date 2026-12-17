@@ -14,9 +14,31 @@ export default function BulkDownloadButton({
 	title = "Download",
 	loading,
 	disabled = false,
+	loadFullData,
 }) {
 	const [downloadData, setDownloadData] = useState([]);
+	const [loadingFull, setLoadingFull] = useState(false);
+	const [fullData, setFullData] = useState(null);
 	const notify = () => toast.success("Copied to clipboard!");
+
+	useEffect(() => {
+		setFullData(null);
+	}, [data]);
+
+	const ensureFullData = async () => {
+		if (!loadFullData || fullData || loadingFull) return;
+		const hasFiles = Array.isArray(data) && data.some((ep) => ep?.archive?.files);
+		if (hasFiles) return;
+		setLoadingFull(true);
+		try {
+			const loaded = await loadFullData();
+			setFullData(loaded);
+		} catch (err) {
+			console.error("Failed to load full download data:", err);
+		} finally {
+			setLoadingFull(false);
+		}
+	};
 
 	const createDownloadObject = (data) => {
 		let videoSizeTotal = 0;
@@ -142,11 +164,12 @@ export default function BulkDownloadButton({
 	};
 
 	useEffect(() => {
-		if (data) {
-			createDownloadObject(data);
+		const source = fullData || data;
+		if (source) {
+			createDownloadObject(source);
 		}
 		//eslint-disable-next-line
-	}, [data]);
+	}, [data, fullData]);
 
 	return (
 		<div className={`${disabled && "make-disable"}`}>
@@ -156,9 +179,10 @@ export default function BulkDownloadButton({
 						<div>
 							<Menu.Button
 								disabled={disabled || loading}
+								onClick={ensureFullData}
 								className='text-color-primary text-color-primary-hover transition-all duration-300 border border-color-primary inline-flex w-full justify-center rounded-md bg-color-primary px-4 py-2 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-white/75'
 							>
-								{loading ? "loading.." : title}
+								{loading || loadingFull ? "loading.." : title}
 								{open ? (
 									<FaChevronUp
 										className='ml-1 h-5 w-5'
