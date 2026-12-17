@@ -15,8 +15,9 @@ Follow these rules on every session to keep context small, fast, and resumable:
 4. **Handoff on pause or completion:**
    - Before ending a session or switching topics, update `docs/handoff.md` with completed work, modified paths, verification status, and the exact next step so a fresh session can resume without re-exploring the repo.
    - Suggest starting a fresh session (or `/compact`) when switching to an unrelated task rather than letting context bloat.
-5. **No surprise git/deploy actions:**
+5. **Git & deploy discipline:**
    - Never commit, push, or deploy without explicit user confirmation.
+   - Always use lowercase Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `style:`, `perf:`, `refactor:`, `test:`), e.g. `fix: sort bonus season last on show pages`.
 
 ## 2. Project Boundaries (Non-Obvious Constraints)
 - **Stack:** Pure Vite 8 + React 19 + React Router v7 SPA (`dist/client/`) + Hono Worker (`src/worker.js`) on **Cloudflare Free Plan ($0/mo)**.
