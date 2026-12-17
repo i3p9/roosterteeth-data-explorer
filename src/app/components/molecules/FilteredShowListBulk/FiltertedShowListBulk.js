@@ -5,10 +5,9 @@ import {
 	getArchivedLinksByShowId,
 } from "@/data/utils/utils";
 import { Link } from "react-router";
-import PropTypes from "prop-types";
 import { VscCloudDownload } from "react-icons/vsc";
 import toast from "react-hot-toast";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { darkShows, firstSeriesInNewSite } from "@/data/utils/data";
 
 const FilteredShowListBulk = ({ showListData }) => {
@@ -101,10 +100,6 @@ const FilteredShowListBulk = ({ showListData }) => {
 			</motion.ul>
 		</>
 	);
-};
-
-FilteredShowListBulk.propTypes = {
-	sortFilterValue: PropTypes.any,
 };
 
 export default FilteredShowListBulk;

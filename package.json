@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.15.1",
   "engines": {
-    "node": "24.x"
+    "node": ">=24"
   },
   "type": "module",
   "scripts": {
@@ -18,32 +18,32 @@
   },
   "dependencies": {
     "@headlessui/react": "2.2.10",
-    "@videojs/react": "10.0.0-beta.11",
-    "date-fns": "^4.1.0",
-    "framer-motion": "^11.18.2",
-    "fuse.js": "^7.0.0",
+    "@videojs/react": "10.9.0",
+    "date-fns": "^4.4.0",
+    "fuse.js": "^7.5.0",
     "hono": "^5.0.3",
-    "prop-types": "^15.8.1",
+    "motion": "^15.0.3",
     "react": "19.3.1",
     "react-custom-roulette": "^1.4.1",
     "react-dom": "19.3.1",
-    "react-hot-toast": "^2.4.1",
-    "react-icons": "^5.0.1",
-    "react-router": "^7.6.0",
-    "reactjs-popup": "^2.0.6"
+    "react-hot-toast": "^2.6.1",
+    "react-icons": "^5.7.0",
+    "react-router": "^8.5.5"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "6.3.0",
-    "autoprefixer": "^10.4.19",
-    "playwright": "1.65.1",
-    "postcss": "^8.4.49",
-    "tailwindcss": "^3.4.3",
-    "vite": "8.3.0",
-    "wrangler": "^4.174.0"
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "6.3.1",
+    "playwright": "1.66.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "8.4.4",
+    "wrangler": "^4.175.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "workerd"
-    ]
+    ],
+    "overrides": {
+      "terser": ">=5.51.3"
+    }
   }
 }

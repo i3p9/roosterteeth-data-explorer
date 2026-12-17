@@ -1,6 +1,6 @@
 import React, { useMemo, useRef, useState } from "react";
 import Fuse from "fuse.js";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { Link } from "react-router";
 import { prefetchShowBundle } from "@/lib/archiveCdn";
 import { FirstBadgeOnPoster } from "../../atoms/Badges/Badges";

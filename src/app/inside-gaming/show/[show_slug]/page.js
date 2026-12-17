@@ -1,7 +1,7 @@
 import React from "react";
 import { useParams } from "react-router";
 import NavBar from "../../../components/molecules/NavBar/NavBar";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import EpisodeCard from "../../components/EpisodeCard";
 import { findShowBySlug } from "../../utils/episodeUtils";
 import { getProperShowName } from "../../data/utils";

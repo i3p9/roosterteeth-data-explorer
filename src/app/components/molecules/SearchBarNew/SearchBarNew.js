@@ -113,7 +113,7 @@ const SearchBarNew = ({
 												<img
 													src={`https://cdn.rtarchive.xyz/channels_small/${selectedChannel.uuid}.png`}
 													alt=''
-													className='h-5 w-5 flex-shrink-0 rounded-full'
+													className='h-5 w-5 shrink-0 rounded-full'
 												/>
 											)}
 											<span
@@ -149,7 +149,7 @@ const SearchBarNew = ({
 										leaveFrom='transform opacity-100 scale-100'
 										leaveTo='transform opacity-0 scale-95'
 									>
-										<Listbox.Options className='absolute rounded-md z-10 mt-1 max-h-56 w-full border-x border-b border-color-primary overflow-auto bg-color-primary py-1 text-base ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm'>
+										<Listbox.Options className='absolute rounded-md z-10 mt-1 max-h-56 w-full border-x border-b border-color-primary overflow-auto bg-color-primary py-1 text-base ring-1 ring-black/5 focus:outline-none sm:text-sm'>
 											{channelOptions.map((channel) => (
 												<Listbox.Option
 													key={channel.id}
@@ -170,7 +170,7 @@ const SearchBarNew = ({
 																	<img
 																		src={`https://cdn.rtarchive.xyz/channels_small/${channel.uuid}.png`}
 																		alt=''
-																		className='h-5 w-5 flex-shrink-0 rounded-full'
+																		className='h-5 w-5 shrink-0 rounded-full'
 																	/>
 																)}
 																<span

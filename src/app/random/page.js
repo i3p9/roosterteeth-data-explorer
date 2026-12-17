@@ -3,7 +3,7 @@ import NavBar from "../components/molecules/NavBar/NavBar";
 import { pickRandomEpisodesForChannel } from "@/lib/archiveCdn";
 import { channels } from "@/data/utils/data";
 import ChannelSelector from "../components/atoms/ChannelSelector/ChannelSelector";
-import Popup from "reactjs-popup";
+import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { Link } from "react-router";
 const Wheel = lazy(() =>
 	import("react-custom-roulette").then((mod) => ({ default: mod.Wheel })),
@@ -118,7 +118,6 @@ const RandomPage = () => {
 	const reloadWheel = () => {
 		getRandomEpisodeData();
 	};
-	const contentStyle = { width: "400px" };
 
 	return (
 		<>
@@ -174,14 +173,23 @@ const RandomPage = () => {
 				)}
 			</div>
 			{episodes && (
-				<Popup open={openResultPopup} modal {...{ contentStyle }}>
-					<SpinResult
-						data={episodes[prizeNumber]}
-						setOpenResultPopup={setOpenResultPopup}
-						handleSpinClick={handleSpinClick}
-						reloadWheel={reloadWheel}
-					/>
-				</Popup>
+				<Dialog
+					open={openResultPopup}
+					onClose={() => setOpenResultPopup(false)}
+					className='relative z-50'
+				>
+					<DialogBackdrop className='fixed inset-0 bg-black/50' />
+					<div className='fixed inset-0 flex w-screen items-center justify-center p-4'>
+						<DialogPanel className='w-[400px] max-w-full rounded-lg bg-color-primary text-color-primary border border-color-primary p-4 shadow-xl'>
+							<SpinResult
+								data={episodes[prizeNumber]}
+								setOpenResultPopup={setOpenResultPopup}
+								handleSpinClick={handleSpinClick}
+								reloadWheel={reloadWheel}
+							/>
+						</DialogPanel>
+					</div>
+				</Dialog>
 			)}
 		</>
 	);

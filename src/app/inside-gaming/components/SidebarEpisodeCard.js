@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 import { formatSecondsToDuration } from "@/data/utils/utils";
 
 const SidebarEpisodeCard = ({
@@ -22,7 +22,7 @@ const SidebarEpisodeCard = ({
 			onClick={onClick}
 		>
 			<div className='flex h-16'>
-				<div className='relative w-1/3 flex-shrink-0'>
+				<div className='relative w-1/3 shrink-0'>
 					<img
 						src={thumbnailUrl}
 						alt={episode.title}

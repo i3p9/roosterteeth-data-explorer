@@ -1,7 +1,6 @@
 import { useParams } from "react-router";
 import { useState, useEffect } from "react";
 import toast from "react-hot-toast";
-import "reactjs-popup/dist/index.css";
 import NavBar from "@/app/components/molecules/NavBar/NavBar";
 import DownloadHelpPopUp from "@/app/components/atoms/DownloadHelpPopUp/DownloadHelpPopUp";
 import { fetchSeasonFullBySlug } from "@/lib/archiveCdn";
@@ -12,7 +11,7 @@ import { ButtonSkeleton } from "@/app/components/atoms/Skeleton/ButtonSkeleton/B
 import SortSelector from "@/app/components/atoms/SortSelector/SortSelector";
 import { darkShows, episodeSortOptions } from "@/data/utils/data";
 import BulkDownloadButton from "@/app/components/atoms/BulkDownloadButton/BulkDownloadButton";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion } from "motion/react";
 import { makeTitle } from "@/data/utils/utils";
 
 function SeasonPage() {

@@ -32,7 +32,7 @@ const EpisodeCard = ({
 		>
 			<a
 				href={episodeUrl}
-				className='relative w-40 h-24 flex-shrink-0'
+				className='relative w-40 h-24 shrink-0'
 				onClick={handleClick}
 			>
 				<img
@@ -41,7 +41,7 @@ const EpisodeCard = ({
 					className='w-full h-full object-cover rounded-lg'
 					src={`https://cdn.rtarchive.xyz/thumbs_medium/${episode?.uuid}.jpg`}
 				/>
-				<div className='absolute bottom-1 right-1 bg-black bg-opacity-75 text-white text-xs px-1 rounded'>
+				<div className='absolute bottom-1 right-1 bg-black/75 text-white text-xs px-1 rounded'>
 					{formatSecondsToDuration(episode?.attributes?.length)}
 				</div>
 				{episode?.attributes?.is_sponsors_only && (

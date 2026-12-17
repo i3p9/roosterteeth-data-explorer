@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@reference "../../globals.css";
 
 @layer utilities {
 	/* Act as a border */

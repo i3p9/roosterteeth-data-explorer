@@ -1,4 +1,3 @@
-import PropTypes from "prop-types";
 import { RiExternalLinkLine } from "react-icons/ri";
 import { LuVideoOff, LuExternalLink } from "react-icons/lu";
 import { MdOutlineCelebration } from "react-icons/md";
@@ -64,11 +63,6 @@ const UnavailableEpisode = ({ info, archived, isOnNewSite, seriesSlug }) => {
 			</div>
 		</div>
 	);
-};
-
-UnavailableEpisode.propTypes = {
-	info: PropTypes.object,
-	archived: PropTypes.bool,
 };
 
 export default UnavailableEpisode;

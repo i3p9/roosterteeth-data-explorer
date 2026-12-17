@@ -4,8 +4,7 @@ import {
 	makeTitle,
 	formatSecondsToDuration,
 } from "@/data/utils/utils";
-import Popup from "reactjs-popup";
-import "reactjs-popup/dist/index.css";
+import { Dialog, DialogBackdrop, DialogPanel } from "@headlessui/react";
 import { Link } from "react-router";
 import { useEffect, useState } from "react";
 import { channels } from "@/data/utils/data";
@@ -20,6 +19,8 @@ import {
 
 const SearchEpisodeContainer = ({ episode, toaster }) => {
 	const [showInfo, setShowInfo] = useState();
+	const [isDescriptionOpen, setIsDescriptionOpen] = useState(false);
+	const [isMetadataOpen, setIsMetadataOpen] = useState(false);
 	const [showUuid, setShowUuid] = useState(
 		episode?.attributes.show_id
 	);
@@ -144,39 +145,39 @@ const SearchEpisodeContainer = ({ episode, toaster }) => {
 								{episode?.attributes.original_air_date.split("T")[0]}
 							</span>
 						</div>
-						<Popup
-							trigger={
-								<div className='hidden lg:block'>
-									<p className='text-sm leading-snug text-color-secondary line-clamp-1'>
-										{episode?.attributes?.description}
-									</p>
-								</div>
-							}
-							modal
+						<div
+							className='hidden lg:block cursor-pointer'
+							onClick={() => setIsDescriptionOpen(true)}
 						>
-							{(close) => (
-								<div className='p-4 text-color-primary bg-color-primary'>
-									<p
-										data-tooltip-target='tooltip-light'
-										data-tooltip-style='light'
-									>
-										{episode?.attributes.description}
-									</p>
+							<p className='text-sm leading-snug text-color-secondary line-clamp-1'>
+								{episode?.attributes?.description}
+							</p>
+						</div>
+						<Dialog
+							open={isDescriptionOpen}
+							onClose={() => setIsDescriptionOpen(false)}
+							className='relative z-50'
+						>
+							<DialogBackdrop className='fixed inset-0 bg-black/50' />
+							<div className='fixed inset-0 flex w-screen items-center justify-center p-4'>
+								<DialogPanel className='max-w-lg w-full rounded-lg p-4 text-color-primary bg-color-primary border border-color-primary shadow-xl'>
+									<p>{episode?.attributes.description}</p>
 									<button
+										type='button'
 										onClick={() => {
 											copyToClipboard(
 												episode?.attributes.description
 											);
 											toaster();
-											close();
+											setIsDescriptionOpen(false);
 										}}
 										className='w-full p-1 mt-2 border-2 border-color-primary hover:bg-color-primary'
 									>
 										Copy to clipboard
 									</button>
-								</div>
-							)}
-						</Popup>
+								</DialogPanel>
+							</div>
+						</Dialog>
 						<div
 							id='tooltip-light'
 							role='tooltip'
@@ -217,26 +218,32 @@ const SearchEpisodeContainer = ({ episode, toaster }) => {
 									</span>
 								)}
 							</p>
-							<Popup
-								trigger={
-									<p className='text-xs font-medium text-color-faded'>
-										Extended Metadata:{" "}
-										<button className='text-xs font-medium link-color-primary'>
-											<CgInternal style={{ display: "inline" }} />
-										</button>
-									</p>
-								}
-								modal
+							<p className='text-xs font-medium text-color-faded'>
+								Extended Metadata:{" "}
+								<button
+									type='button'
+									onClick={() => setIsMetadataOpen(true)}
+									className='text-xs font-medium link-color-primary'
+								>
+									<CgInternal style={{ display: "inline" }} />
+								</button>
+							</p>
+							<Dialog
+								open={isMetadataOpen}
+								onClose={() => setIsMetadataOpen(false)}
+								className='relative z-50'
 							>
-								{(close) => (
-									<div>
+								<DialogBackdrop className='fixed inset-0 bg-black/50' />
+								<div className='fixed inset-0 flex w-screen items-center justify-center p-4'>
+									<DialogPanel className='max-w-3xl w-full rounded-lg p-4 text-color-primary bg-color-primary border border-color-primary shadow-xl'>
 										<button
+											type='button'
 											onClick={() => {
 												copyToClipboard(
 													JSON.stringify(episode, null, 2)
 												);
 												toaster();
-												close();
+												setIsMetadataOpen(false);
 											}}
 											className='static w-full p-1 mt-2 border-2 border-color-primary bg-color-hover'
 										>
@@ -248,9 +255,9 @@ const SearchEpisodeContainer = ({ episode, toaster }) => {
 										>
 											<Log value={episode} />
 										</div>
-									</div>
-								)}
-							</Popup>
+									</DialogPanel>
+								</div>
+							</Dialog>
 						</div>
 						<div className='flex'>
 							{episode?.attributes.is_sponsors_only && (
