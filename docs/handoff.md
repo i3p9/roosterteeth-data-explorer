@@ -22,7 +22,7 @@
 - Fixed Vite 8 dev dependency scanning for legacy JSX-in-`.js` files (`optimizeDeps.rolldownOptions.moduleTypes` in `vite.config.ts`).
 - Pruned dead files, stale docs, and 445+ total npm packages across Phases 2–3.
 - **Package & Security Upgrades (`chore/upgrade-packages`):**
-  - Dropped vulnerabilities from **35 → 0** (`pnpm audit` clean; `pnpm outdated` empty).
+  - Dropped vulnerabilities from **35 → 0** (`pnpm audit` clean; `pnpm outdated` empty); upgraded to **`pnpm@12.29.0`** (`pnpm-workspace.yaml` with `allowBuilds`, `minimumReleaseAgeExclude`, `overrides`).
   - Upgraded **Tailwind CSS `3.4.3` → `4.3.5`** (`@tailwindcss/vite`), removed `postcss`/`autoprefixer`/`tailwind.config.cjs`/`postcss.config.cjs`, migrated `globals.css` & `watch.css` (`@custom-variant dark`, `@theme`, `@layer base`, `@reference`), fixed v4 opacity/flex/spacing regressions (`w-100` → `w-full` in `VideoInfo.js`, `leading-1` in `DataEpisodeContainer.js`).
   - Upgraded **React Router `7.18.8` → `8.5.5`** and **`@videojs/react` `10.0.0-beta.11` → `10.9.0`** (`VideoJS.js` updated to `{ Player, useMedia }` with native `VideoSkin` gestures).
   - Migrated **`framer-motion` → `motion` (`15.0.3`, `motion/react`)** across 13 files; replaced **`reactjs-popup`** with Headless UI `Dialog`; removed **`prop-types`**; updated patch/minor deps (`vite` `8.4.4`, `@vitejs/plugin-react` `6.3.1`, `wrangler` `4.175.0`, `react-icons` `5.7.0` with `PiArchiveBold`, `date-fns`, `fuse.js`, `react-hot-toast`, `playwright`).

@@ -2,7 +2,7 @@
   "name": "browse-rt",
   "version": "0.2.0",
   "private": true,
-  "packageManager": "pnpm@10.15.1",
+  "packageManager": "pnpm@12.29.0",
   "engines": {
     "node": ">=24"
   },
@@ -37,13 +37,5 @@
     "tailwindcss": "^4.3.5",
     "vite": "8.4.4",
     "wrangler": "^4.175.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "workerd"
-    ],
-    "overrides": {
-      "terser": ">=5.51.3"
-    }
   }
 }
