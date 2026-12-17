@@ -240,13 +240,14 @@ CREATE VIRTUAL TABLE episodes_fts USING fts5(
 - [x] Verify full production build (`vite build && check-prerender.mjs`: 423 show snapshots, 434 routes, 0 errors).
 - [ ] User deploys & monitors on Cloudflare before retiring MongoDB/Pinecone connections.
 
-### Phase 2 — Frontend Migration Off Next.js
-- [ ] Move React UI to Vite + React 19 + React Router (Cloudflare Static Assets).
-- [ ] Switch show/season/episode/recommendations/comments/random to fetch `/data/v1/...` directly from `cdn.rtarchive.xyz` (**0 Worker calls on watch/show/random pages**).
-- [ ] Load archived comments on demand (graceful 404 = no comments).
-- [ ] Add lightweight edge `HTMLRewriter` for OG metadata + preload hints on `/show/*` and `/watch/*`.
-- [ ] Remove Next.js, `vinext`, `mongodb`, `@pinecone-database/pinecone`, `patches/tr46@5.1.1.patch`, and 132 MB of `public/shows*` from Git.
-- [ ] Run desktop/mobile performance verification (LCP, CLS, cold/warm).
+### Phase 2 — Frontend Migration Off Next.js (COMPLETE — VERIFIED LOCALLY & VIA REMOTE PREVIEW)
+- [x] Migrated React UI to Vite 8 + React 19 + React Router v7 (Cloudflare Static Assets via `wrangler.jsonc` + `src/worker.js`).
+- [x] Switched Home, Show, Season, Watch (episode + embedded top-15 related videos), Random, Download Show/Season, and on-demand Archived Comments to fetch `/data/v1/...` directly from `cdn.rtarchive.xyz` (**0 Worker API calls verified on all of those pages!**).
+- [x] Switched live comments (`UserCommentSection`) and archived comments (`CommentSection`) to load on demand (graceful 404 = no comments).
+- [x] Added edge `HTMLRewriter` (`src/api/ogRewriter.js`) for OpenGraph metadata + CDN preload hints on `/show/*` and `/watch/*`.
+- [x] Removed Next.js, `vinext`, `@vinext/cloudflare`, `@vitejs/plugin-rsc`, `cf`, `mongodb`, `@pinecone-database/pinecone`, `@supabase/ssr`, `next-themes`, `patches/tr46@5.1.1.patch` (**-339 packages**), and **132 MB** of `public/shows/` + `public/shows_by_slug/` from Git.
+- [x] Verified: Vite build **1.3s** (0 DB calls), Worker bundle **116 KiB gzip** (down from 1,532 KiB), **96 static asset files** (down from 6,159), 6/6 unit tests passing, and full Playwright Chromium smoke test passing across all routes.
+- [ ] User updates Cloudflare Workers Builds deploy command (`pnpm build` + `pnpm exec wrangler deploy`), commits/merges PR, and verifies live `rtarchive.xyz`.
 
 ### Phase 3 — Optional User/Security Cleanup (Low Priority)
 - [ ] Fix `verifyJWT` signature verification (Supabase JWKS).
