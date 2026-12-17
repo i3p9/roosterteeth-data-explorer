@@ -23,6 +23,13 @@ export default defineConfig({
 			"@": path.resolve(import.meta.dirname, "src"),
 		},
 	},
+	optimizeDeps: {
+		rolldownOptions: {
+			moduleTypes: {
+				".js": "jsx",
+			},
+		},
+	},
 	build: {
 		outDir: "dist/client",
 		emptyOutDir: true,

@@ -18,7 +18,8 @@
 - Migrated off Next.js + `vinext` + MongoDB Atlas + Pinecone + Supabase Auth/Postgres onto Vite 8 + React 19 + React Router v7 + Hono + Cloudflare D1/R2.
 - Fixed show page season sorting (`sortSeasonsForDisplay`) so regular seasons appear latest-first and `Bonus Content` (`number: 99`) sits at the bottom.
 - Kept on-demand archived `roosterteeth.com` comments (`CommentSection` via R2); retired accounts, login, and live user comments.
-- Added anonymous animated `<LoveButton>` (`src/app/watch/components/LoveButton.js`) backed by D1 `GET`/`POST /api/v1/love` (`src/api/loveApi.js`).
+- Added anonymous animated `<LoveButton>` (`src/app/watch/components/LoveButton.js`) backed by D1 `GET`/`POST /api/v1/love` (`src/api/loveApi.js`), and polished its focus/hover highlight, fill-wave/face alignment, contrast, and padding to match `<DownloadButton>`.
+- Fixed Vite 8 dev dependency scanning for legacy JSX-in-`.js` files (`optimizeDeps.rolldownOptions.moduleTypes` in `vite.config.ts`).
 - Pruned dead files, stale docs, and 445+ total npm packages across Phases 2–3.
 
 ## Deferred / Future Ideas (Not Started)
