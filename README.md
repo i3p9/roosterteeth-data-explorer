@@ -44,4 +44,4 @@ pnpm build             # Builds dist/client/ (<1s)
 pnpm exec wrangler deploy
 ```
 
-Architecture & migration notes live in [ARCHITECTURE_MIGRATION_PLAN.md](./ARCHITECTURE_MIGRATION_PLAN.md).
+Architecture, migration record, and session handoff docs live in [docs/architecture.md](./docs/architecture.md) and [docs/handoff.md](./docs/handoff.md).
