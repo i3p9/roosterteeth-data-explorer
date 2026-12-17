@@ -12,7 +12,7 @@ const PrivacyPolicy = () => {
 			<div className='max-w-3xl mx-auto p-6 text-color-primary'>
 				<h1 className='text-3xl font-bold mb-4'>Privacy Policy</h1>
 				<p className='text-sm text-color-secondary mb-6'>
-					Last Updated: 15th February, 2025
+					Last Updated: December 2026
 				</p>
 
 				<section className='mb-6'>
@@ -32,31 +32,24 @@ const PrivacyPolicy = () => {
 
 				<section className='mb-6'>
 					<h2 className='text-xl font-semibold mb-2'>
-						2. User Accounts and Authentication
+						2. No User Accounts
 					</h2>
-					<p>We offer two methods for account authentication:</p>
-					<ul className='list-disc ml-6'>
-						<li>
-							<strong>Email Magic Link:</strong> We only store your
-							email address to send you the login link, enabling
-							actions like liking videos and posting comments.
-						</li>
-						<li>
-							<strong>Google Login:</strong> If you log in with
-							Google, we only store limited information: your email
-							address, a unique Google-generated ID, and your name.
-						</li>
-					</ul>
+					<p>
+						RTArchive is a read-only archive and does not require
+						accounts, logins, or personal information to browse or
+						watch videos.
+					</p>
 				</section>
 
 				<section className='mb-6'>
 					<h2 className='text-xl font-semibold mb-2'>
-						3. Data Sent to Our Servers
+						3. Anonymous Video Likes
 					</h2>
 					<p>
-						No personal data is sent to our servers without your
-						explicit permission. Actions such as posting comments or
-						liking videos require user interaction and consent.
+						Clicking the heart button on a video increments an
+						anonymous aggregate counter for that video. No user
+						identifier, IP address, or personal data is stored with
+						likes.
 					</p>
 				</section>
 
@@ -76,20 +69,7 @@ const PrivacyPolicy = () => {
 
 				<section className='mb-6'>
 					<h2 className='text-xl font-semibold mb-2'>
-						5. Data Security
-					</h2>
-					<p>
-						We take appropriate security measures to protect your data
-						from unauthorized access or disclosure. However, no online
-						service is completely secure, so we encourage users to
-						take personal precautions, such as using strong passwords
-						and logging out after use.
-					</p>
-				</section>
-
-				<section className='mb-6'>
-					<h2 className='text-xl font-semibold mb-2'>
-						6. Changes to This Privacy Policy
+						5. Changes to This Privacy Policy
 					</h2>
 					<p>
 						We may update this Privacy Policy periodically. If any
@@ -101,7 +81,7 @@ const PrivacyPolicy = () => {
 
 				<section>
 					<h2 className='text-xl font-semibold mb-2'>
-						7. Contact Us
+						6. Contact Us
 					</h2>
 					<p>
 						If you have any questions or concerns regarding this

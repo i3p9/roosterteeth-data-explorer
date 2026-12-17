@@ -17,7 +17,6 @@ function jsxInJsPlugin() {
 }
 
 export default defineConfig({
-	envPrefix: ["VITE_", "NEXT_PUBLIC_"],
 	plugins: [jsxInJsPlugin(), react()],
 	resolve: {
 		alias: {

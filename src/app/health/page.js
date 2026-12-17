@@ -1,5 +1,4 @@
 const BASE_URL =
-	import.meta.env.NEXT_PUBLIC_BASE_URL ||
 	import.meta.env.VITE_BASE_URL ||
 	(typeof window !== "undefined" ? window.location.origin : "");
 
