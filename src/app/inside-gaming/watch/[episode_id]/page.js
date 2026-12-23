@@ -11,7 +11,7 @@ import {
 	constructVideoUrl,
 	getOtherShows,
 } from "../../utils/episodeUtils";
-import { getProperShowName } from "../../data/utils";
+import { getProperShowName, formatAirDate } from "../../data/utils";
 
 const IGVideoPlayer = ({ videoUrl }) => {
 	return (
@@ -114,11 +114,19 @@ const EpisodePage = () => {
 									Math.trunc(currentEpisode.duration)
 								)}{" "}
 								• {currentEpisode.resolution}p
-								{currentEpisode.air_date !== "N/A" && (
-									<span> • Published: {currentEpisode.air_date}</span>
+								{formatAirDate(currentEpisode.air_date) && (
+									<span> • {formatAirDate(currentEpisode.air_date)}</span>
 								)}
 							</p>
 						</div>
+						{currentEpisode.games?.length > 0 && (
+							<p className='text-sm text-color-secondary mt-2'>
+								<span className='font-medium text-color-primary'>
+									Games played:
+								</span>{" "}
+								{currentEpisode.games.join(", ")}
+							</p>
+						)}
 					</div>
 				</div>
 

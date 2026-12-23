@@ -50,11 +50,11 @@ const ShowPage = () => {
 								key={episode.id}
 								initial={{ opacity: 0, y: 20 }}
 								animate={{ opacity: 1, y: 0 }}
-								transition={{ duration: 0.3, delay: index * 0.05 }}
+								transition={{ duration: 0.3, delay: Math.min(index, 12) * 0.03 }}
 							>
 								<EpisodeCard
 									episode={episode}
-									showSlug={showData.show_slug}
+									showSlug={showData[0]?.show_slug}
 								/>
 							</motion.div>
 						))}

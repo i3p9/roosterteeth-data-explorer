@@ -1,6 +1,7 @@
 import React from "react";
 import { motion } from "motion/react";
 import { formatSecondsToDuration } from "@/data/utils/utils";
+import { formatAirDate } from "../data/utils";
 
 const SidebarEpisodeCard = ({
 	episode,
@@ -12,6 +13,7 @@ const SidebarEpisodeCard = ({
 		".mp4",
 		".jpg"
 	)}`;
+	const formattedDate = formatAirDate(episode.air_date);
 
 	return (
 		<motion.div
@@ -53,12 +55,13 @@ const SidebarEpisodeCard = ({
 						</div>
 					)}
 				</div>
-				<div className='flex-1 p-2 flex flex-col justify-center'>
-					<h4 className='text-xs font-medium text-color-primary line-clamp-2 mb-1'>
+				<div className='flex-1 px-2 py-1.5 flex flex-col justify-center min-w-0'>
+					<h4 className='text-xs font-medium leading-snug text-color-primary line-clamp-2 mb-0.5'>
 						{episode.title}
 					</h4>
-					<div className='text-xs text-color-secondary'>
+					<div className='text-xs text-color-secondary truncate'>
 						Episode {episode.episode}
+						{formattedDate ? ` • ${formattedDate}` : ""}
 					</div>
 				</div>
 			</div>

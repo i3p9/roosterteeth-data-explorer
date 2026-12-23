@@ -4,7 +4,7 @@
 
 ## Current Production State
 - **Live site:** `https://rtarchive.xyz` (Cloudflare Workers Builds: `pnpm run build` + `pnpm exec wrangler deploy`)
-- **Active branch:** `main` (package upgrades & pnpm 12 merged)
+- **Active branch:** `feat/inside-gaming-livestreams` (UI + metadata wired locally; waiting on Archive.org upload to finish before committing/merging)
 - **Cost & Secrets:** **$0/month** Cloudflare Free tier. **Zero** build secrets and **zero** runtime secrets.
 - **Bindings (`wrangler.jsonc`):**
   - `DB` → Cloudflare D1 `rtarchive-catalog` (`f08040b7-2394-4fa1-ac66-9393aec2192a`, ENAM, Read Replication enabled)
@@ -33,4 +33,8 @@
 - **External Service Cleanup (User Dashboard):** Retire MongoDB Atlas, Pinecone, Supabase, Vercel (if linked), and delete old Cloudflare Worker runtime secrets once the final commits deploy.
 
 ## Next Step
-- Ready for next feature or cleanup (e.g., local-first Custom Playlists or external service cleanup).
+- **In progress (Archive.org upload running):** Added **Inside Gaming Livestreams** (90 net-new episodes, oldest-first `2013-11-19` → `2015-01-27` + 1 undated Chaser stream) on branch `feat/inside-gaming-livestreams`.
+  - **Done:** Deduplicated local folder (moved 9 exact codec-suffix duplicates + 4 already-in-catalog videos to `~/Downloads/ig-livestreams-duplicates/`), probed all 90 MP4s (all H.264/AAC), generated & uploaded 90/90 thumbnails to R2 `images/ig/thumbs/`, enriched metadata with Funhaus Wiki dates/games + frame checks, wired `compressed_master.json`, `data/utils.js` (`formatAirDate`), `EpisodeCard.js`, `SidebarEpisodeCard.js`, `ShowSection.js`, `show/[show_slug]/page.js`, and `watch/[episode_id]/page.js` (`Games played:` line).
+  - **Verified:** `pnpm test` (8/8), `pnpm build`, Playwright visual check of `/inside-gaming`, `/inside-gaming/show/livestreams` (0 broken thumbs), `/inside-gaming/watch/nRC15Z` (`Games played:` + sidebar), and live Archive.org playback on test-uploaded Ep 56 (`/inside-gaming/watch/Oda9Kx`, `readyState: 1`, `3570.57s`).
+  - **Unverified / remaining:** Full 90-file upload to `archive.org/details/inside-gaming-archive` under `livestreams/` via `upload_livestreams_ia.py` (`--status` checks progress). Once all 90 files are live on Archive.org, verify `ia_upload` 90/90 count against live metadata, spot-check a couple more watch pages, then commit/PR `feat/inside-gaming-livestreams`.
+- Later: local-first Custom Playlists or external service cleanup.

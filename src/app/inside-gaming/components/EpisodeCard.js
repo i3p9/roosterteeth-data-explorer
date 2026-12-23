@@ -2,12 +2,17 @@ import React from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 import { formatSecondsToDuration } from "@/data/utils/utils";
+import { formatAirDate } from "../data/utils";
 
 const EpisodeCard = ({ episode, showSlug, variant = "default" }) => {
 	const thumbnailUrl = `https://cdn.rtarchive.xyz/ig/thumbs/${episode.file_name.replace(
 		".mp4",
 		".jpg"
 	)}`;
+	const formattedDate = formatAirDate(episode.air_date);
+	const subtitle = formattedDate
+		? `Episode ${episode.episode} • ${formattedDate}`
+		: `Episode ${episode.episode}`;
 
 	const isCompact = variant === "compact";
 
@@ -42,7 +47,7 @@ const EpisodeCard = ({ episode, showSlug, variant = "default" }) => {
 								{episode.title}
 							</h4>
 							<div className='text-xs text-color-secondary'>
-								Episode {episode.episode}
+								{subtitle}
 							</div>
 						</div>
 					</div>
@@ -82,7 +87,7 @@ const EpisodeCard = ({ episode, showSlug, variant = "default" }) => {
 							{episode.title}
 						</h4>
 						<div className='text-xs text-color-secondary'>
-							Episode {episode.episode}
+							{subtitle}
 						</div>
 					</div>
 				</div>
@@ -112,7 +117,7 @@ const EpisodeCard = ({ episode, showSlug, variant = "default" }) => {
 							{episode.title}
 						</h4>
 						<div className='text-xs text-color-secondary'>
-							Episode {episode.episode}
+							{subtitle}
 						</div>
 					</div>
 				</div>
