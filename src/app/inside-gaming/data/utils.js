@@ -67,7 +67,36 @@ const showData = [
 		show_slug: "ig_podcasts",
 		show_name: "Inside Gaming Podcast",
 	},
+	{
+		show_slug: "livestreams",
+		show_name: "Livestreams",
+	},
 ];
+
+const MONTHS = [
+	"Jan",
+	"Feb",
+	"Mar",
+	"Apr",
+	"May",
+	"Jun",
+	"Jul",
+	"Aug",
+	"Sep",
+	"Oct",
+	"Nov",
+	"Dec",
+];
+
+const formatAirDate = (airDate) => {
+	if (!airDate || airDate === "N/A") return null;
+	const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(airDate);
+	if (!match) return airDate;
+	const monthIdx = Number(match[2]) - 1;
+	const day = Number(match[3]);
+	if (monthIdx < 0 || monthIdx > 11) return airDate;
+	return `${MONTHS[monthIdx]} ${day}, ${match[1]}`;
+};
 
 const getProperShowName = (showName) => {
 	const show = showData.find(
@@ -76,4 +105,4 @@ const getProperShowName = (showName) => {
 	return show?.show_name || showName;
 };
 
-export { getProperShowName };
+export { getProperShowName, formatAirDate };
